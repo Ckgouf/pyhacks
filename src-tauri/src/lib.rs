@@ -90,12 +90,7 @@ fn resolve_backend_dir(app: &AppHandle) -> Result<PathBuf, String> {
         candidates.push(PathBuf::from(env_dir));
     }
 
-    // Works during `tauri dev` and local builds from `src-tauri`.
-    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    if let Some(project_root) = manifest_dir.parent() {
-        candidates.push(project_root.join("backend"));
-    }
-
+    // Prefer bundled standalone backend in installed/release builds.
     if let Ok(resource_dir) = app.path().resource_dir() {
         candidates.push(resource_dir.join("backend"));
     }
@@ -110,6 +105,12 @@ fn resolve_backend_dir(app: &AppHandle) -> Result<PathBuf, String> {
                 break;
             }
         }
+    }
+
+    // Works during `tauri dev` and local builds from `src-tauri`.
+    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    if let Some(project_root) = manifest_dir.parent() {
+        candidates.push(project_root.join("backend"));
     }
 
     if let Ok(cwd) = std::env::current_dir() {
@@ -140,6 +141,12 @@ fn resolve_python_executable(backend_dir: &Path) -> String {
         if Path::new(&env_py).is_file() {
             return env_py;
         }
+    }
+
+    // Bundled standalone Windows Embeddable Python (1-click installer).
+    let bundled_win = backend_dir.join("python").join("python.exe");
+    if bundled_win.is_file() {
+        return bundled_win.to_string_lossy().to_string();
     }
 
     let venv_win = backend_dir.join(".venv").join("Scripts").join("python.exe");
@@ -276,6 +283,7 @@ fn start_backend(app: AppHandle, state: BackendState) {
         ])
         .current_dir(&backend_dir)
         .env("PYTHONUNBUFFERED", "1")
+        .env("PYTHONNOUSERSITE", "1")
         .spawn();
 
     let (mut rx, child) = match spawn_result {

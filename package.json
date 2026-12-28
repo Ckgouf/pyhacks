@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "build:standalone": "powershell -ExecutionPolicy Bypass -File scripts/prepare_standalone_backend.ps1 && tauri build --config src-tauri/tauri.standalone.conf.json"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.2.0",

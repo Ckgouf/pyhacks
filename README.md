@@ -1,14 +1,28 @@
 # PyHacks Desktop Suite
 
+[![CI](https://github.com/Ckgouf/pyhacks/actions/workflows/ci.yml/badge.svg)](https://github.com/Ckgouf/pyhacks/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ckgouf/pyhacks)](https://github.com/Ckgouf/pyhacks/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-zinc.svg)](LICENSE)
+
 A modular, offline-first Windows desktop utility suite combining **51 everyday local Python tools** across five sections inside a lightweight **Tauri v2 + React (TypeScript) + FastAPI** desktop shell.
 
 All processing runs **100% locally** on your machine. Native Windows file/folder paths are passed directly to the local Python engine over loopback (`127.0.0.1`) — zero cloud uploads, zero browser file copying, and non-destructive outputs by default. Includes full **English** and **Arabic (`العربية` / RTL)** interface support and a built-in **User Manual**.
 
 ---
 
+## Download & Install (Windows — No Python Required)
+
+Download the latest standalone 1-click Windows installer from **[GitHub Releases](https://github.com/Ckgouf/pyhacks/releases)**:
+
+- **`PyHacks Desktop Suite_0.6.0_x64-setup.exe`** *(Recommended NSIS Installer)*
+- **`PyHacks Desktop Suite_0.6.0_x64_en-US.msi`** *(Windows MSI Installer)*
+
+The standalone installer bundles an embedded Python 3.13 runtime and all core libraries — **no Python, Node.js, or Rust installation is required**. Heavy optional tools (`FFmpeg`, `Tesseract OCR`, `LibreOffice`, `u2net`, `faster-whisper`) remain lightweight and install on demand from **Settings → Plugins**.
+
+---
+
 ## Screenshots
 
-<!-- Add release screenshots into docs/screenshots/ before publishing -->
 | Section Overview (PDF Tools) | Tool Workspace (Merge PDFs) |
 | --- | --- |
 | ![Section Overview](docs/screenshots/section-overview.png) | ![Tool Workspace](docs/screenshots/tool-workspace.png) |
@@ -47,14 +61,14 @@ See the complete tool table and safety guide in **[docs/USER_MANUAL.md](docs/USE
 
 ### 4. Files & Cleanup (8 Tools)
 - **Organize:** Smart Bulk Renamer (regex/prefix/suffix/date/sequential with before/after preview), Downloads Folder Auto-Sorter (categorized move plan + undo manifest), Quick Zip / Unzip Batch
-- **Cleanup (Recycle Bin Safe):** Duplicate File Finder (size + SHA-256 -> Recycle Bin), Empty Folder & Junk Cleaner (bottom-up scan -> Recycle Bin), Disk Space Analyzer (interactive drill-down tree)
+- **Cleanup (Recycle Bin Safe):** Duplicate File Finder (size + SHA-256 → Recycle Bin), Empty Folder & Junk Cleaner (bottom-up scan → Recycle Bin), Disk Space Analyzer (interactive drill-down tree)
 - **Privacy:** File Encrypt / Decrypt (AES-256-GCM + PBKDF2), Checksum Verifier (`SHA-256`, `SHA-512`, `MD5`)
 
 ### 5. Utilities (4 Tools)
 - **QR Code Generator** (URL/Text, Wi-Fi, Contact vCard with live preview)
 - **Arabic Text Fixer** (`ftfy` mojibake repair, Unicode NFKC normalization, PDF reversed/disconnected Arabic fixer)
-- **Exam & Worksheet Generator** (CSV/JSON/Markdown question bank -> shuffled Forms A/B/C + answer keys to `.docx`/`.pdf`)
-- **Screen-Region OCR** (screen capture snip -> Tesseract `eng+ara` -> auto-copy to clipboard)
+- **Exam & Worksheet Generator** (CSV/JSON/Markdown question bank → shuffled Forms A/B/C + answer keys to `.docx`/`.pdf`)
+- **Screen-Region OCR** (screen capture snip → Tesseract `eng+ara` → auto-copy to clipboard)
 
 ---
 
@@ -68,30 +82,31 @@ pyhacks-app/
 │   │   └── ui/           # Minimal matte UI primitives
 │   ├── i18n/             # en.json, ar.json, and React RTL/LTR context
 │   └── lib/              # Tauri native dialogs/IPC, FastAPI client, SSE streaming, local prefs
-├── src-tauri/            # Tauri v2 (Rust) desktop shell & Python process lifecycle manager
+├── src-tauri/            # Tauri v2 (Rust) desktop shell & embedded Python lifecycle manager
 ├── backend/              # FastAPI local engine (127.0.0.1 ephemeral port)
 │   ├── app/
 │   │   ├── core/         # On-demand plugin & AI model manager (%APPDATA%\PyHacks)
 │   │   └── tools/        # 51 self-registering ToolSpec pure-Python modules
-│   └── tests/            # End-to-end pytest suite (28 tests)
-└── docs/                 # USER_MANUAL.md and UI_SPEC.md
+│   └── tests/            # End-to-end & release QA pytest suite (35 tests)
+├── scripts/              # Standalone embedded Python staging script for 1-click installers
+└── docs/                 # USER_MANUAL.md, UI_SPEC.md, and screenshots
 ```
 
 ### Key Architectural Highlights
 - **Zero File Uploads:** Tauri's `@tauri-apps/plugin-dialog` and native drag-and-drop pass local OS paths directly to FastAPI via JSON.
-- **Managed Lifecycle:** Tauri spawns the FastAPI server on an open `127.0.0.1` port at startup, waits for `/health`, and terminates the process tree cleanly on window close.
+- **Managed Lifecycle:** Tauri spawns the local FastAPI server on an open `127.0.0.1` port at startup, waits for `/health`, and terminates the process tree cleanly on window close.
 - **Live SSE Streaming:** Long-running operations stream real-time progress and timestamped logs via Server-Sent Events (`/api/jobs/{id}/events`).
 - **Safety First:** Non-destructive default outputs, explicit overwrite confirmation, mandatory dry-run preview gates, and Recycle Bin protection (`send2trash`).
-- **Lightweight Core:** Optional binaries (`FFmpeg`, `Tesseract`, `LibreOffice`) and AI models (`u2net`, `faster-whisper`) download on demand into `%APPDATA%\PyHacks` and can be removed in **Settings**.
+- **On-Demand Heavy Dependencies:** Optional binaries (`FFmpeg`, `Tesseract`, `LibreOffice`) and AI models (`u2net`, `faster-whisper`) download on demand into `%APPDATA%\PyHacks` and can be removed in **Settings**.
 
 ---
 
-## Local Setup & Build (Windows)
+## Local Development & Building From Source (Windows)
 
 ### Prerequisites
 - **Node.js** 20+ & **npm**
 - **Python** 3.11+ (tested on Python 3.13)
-- **Rust** toolchain (`rustup`) & **Visual Studio C++ Build Tools** (for building the Tauri v2 desktop binary)
+- **Rust** toolchain (`rustup`) & **Visual Studio C++ Build Tools**
 
 ### 1. Install Frontend Dependencies
 ```powershell
@@ -111,7 +126,7 @@ cd ..
 # Frontend TypeScript & Vite build check
 npm run build
 
-# Backend pytest suite (28 tests)
+# Backend pytest suite (35 tests)
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 cd ..
@@ -122,13 +137,13 @@ cd ..
 npm run tauri dev
 ```
 
-### 5. Build Production Windows Executable & Installers
+### 5. Build Standalone 1-Click Windows Installers
 ```powershell
-npm run tauri build
+npm run build:standalone
 ```
-Compiled outputs are placed in `src-tauri/target/release/`:
-- Standalone executable: `src-tauri/target/release/pyhacks-desktop-suite.exe`
-- Windows installers: `src-tauri/target/release/bundle/nsis/` (`.exe`) and `src-tauri/target/release/bundle/msi/` (`.msi`)
+This stages the embedded Python 3.13 runtime + `backend/` into `src-tauri/resources/backend/` and builds self-contained Windows installers in `src-tauri/target/release/bundle/`:
+- **NSIS Installer:** `src-tauri/target/release/bundle/nsis/` (`.exe`)
+- **MSI Package:** `src-tauri/target/release/bundle/msi/` (`.msi`)
 
 ---
 
