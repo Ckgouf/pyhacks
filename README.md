@@ -14,8 +14,7 @@ All processing runs **100% locally** on your machine. Native Windows file/folder
 
 Download the latest standalone 1-click Windows installer from **[GitHub Releases](https://github.com/Ckgouf/pyhacks/releases)**:
 
-- **`PyHacks Desktop Suite_0.6.0_x64-setup.exe`** *(Recommended NSIS Installer)*
-- **`PyHacks Desktop Suite_0.6.0_x64_en-US.msi`** *(Windows MSI Installer)*
+- **`PyHacks Desktop Suite_0.6.0_x64-setup.exe`** *(Windows x64 Standalone Installer)*
 
 The standalone installer bundles an embedded Python 3.13 runtime and all core libraries — **no Python, Node.js, or Rust installation is required**. Heavy optional tools (`FFmpeg`, `Tesseract OCR`, `LibreOffice`, `u2net`, `faster-whisper`) remain lightweight and install on demand from **Settings → Plugins**.
 
@@ -137,13 +136,11 @@ cd ..
 npm run tauri dev
 ```
 
-### 5. Build Standalone 1-Click Windows Installers
+### 5. Build Standalone 1-Click Windows Installer
 ```powershell
 npm run build:standalone
 ```
-This stages the embedded Python 3.13 runtime + `backend/` into `src-tauri/resources/backend/` and builds self-contained Windows installers in `src-tauri/target/release/bundle/`:
-- **NSIS Installer:** `src-tauri/target/release/bundle/nsis/` (`.exe`)
-- **MSI Package:** `src-tauri/target/release/bundle/msi/` (`.msi`)
+This stages the embedded Python 3.13 runtime + `backend/` into `src-tauri/resources/backend/` and builds the self-contained NSIS Windows installer in `src-tauri/target/release/bundle/nsis/` (`.exe`).
 
 ---
 
