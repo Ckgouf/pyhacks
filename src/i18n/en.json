@@ -1,0 +1,506 @@
+{
+  "app": {
+    "name": "PyHacks",
+    "startingTitle": "Starting PyHacks",
+    "startingSubtitle": "Booting local Python engine on 127.0.0.1...",
+    "backendUnavailable": "Local Python Backend Unavailable",
+    "retryBackend": "Retry Backend Startup",
+    "loadingTools": "Loading tools..."
+  },
+  "nav": {
+    "searchTrigger": "Search tools...",
+    "home": "Home",
+    "favorites": "Favorites",
+    "settings": "Settings",
+    "manual": "User Manual",
+    "ready": "Ready",
+    "starting": "Starting...",
+    "engineError": "Engine Error",
+    "restartBackend": "Restart Python Backend"
+  },
+  "sections": {
+    "converters": {
+      "title": "Converters",
+      "description": "Transform documents, images, spreadsheets, Markdown, and media between formats."
+    },
+    "pdf_lifehacks": {
+      "title": "PDF Tools",
+      "description": "Merge, split, extract, compress, rotate, watermark, lock/unlock, and OCR PDFs."
+    },
+    "image_media": {
+      "title": "Image & Media",
+      "description": "Batch resize, compress to target size, strip EXIF metadata, and build photo collages."
+    },
+    "files_cleanup": {
+      "title": "Files & Cleanup",
+      "description": "Dry-run previewed bulk renaming, auto-sorting, deduplication, Recycle Bin cleanup, and batch zip."
+    },
+    "text_utilities": {
+      "title": "Utilities",
+      "description": "Everyday lightweight generators and quick productivity tools."
+    }
+  },
+  "filters": {
+    "all": "All",
+    "organize": "Organize",
+    "convert": "Convert",
+    "security": "Security",
+    "print": "Print",
+    "documents": "Documents",
+    "images": "Images",
+    "data_media": "Data & Media",
+    "optimize": "Optimize",
+    "layout": "Layout & IDs",
+    "privacy_video": "Privacy & Video",
+    "cleanup": "Cleanup",
+    "privacy": "Privacy"
+  },
+  "overview": {
+    "homeTitle": "Home",
+    "homeSubtitle": "{{count}} local Python utilities ready on your machine. Press {{shortcut}} to jump to any tool.",
+    "favoritesHeading": "Favorites",
+    "recentHeading": "Recently Used",
+    "browseSections": "Browse Sections",
+    "favoritesSubtitle": "Pinned tools for one-click access across all sections.",
+    "noFavoritesTitle": "No favorites yet",
+    "noFavoritesHint": "Hover over any tool card and click the star icon to pin it here.",
+    "pinFavorite": "Pin to Favorites",
+    "unpinFavorite": "Unpin favorite"
+  },
+  "palette": {
+    "placeholder": "Search all {{count}} local tools...",
+    "noMatches": "No tools match \"{{query}}\".",
+    "clearSearch": "Clear search",
+    "toolCountSingular": "1 tool",
+    "toolCountPlural": "{{count}} tools",
+    "hints": "↑↓ navigate · ↵ open"
+  },
+  "workspace": {
+    "reset": "Reset",
+    "addFavorite": "Pin to Favorites",
+    "removeFavorite": "Pinned to Favorites",
+    "dropOverlayTitle": "Drop files or folders onto {{tool}}",
+    "dropOverlaySubtitle": "Native OS paths are passed directly — processed locally",
+    "dropSingle": "Drop {{accept}} here, or",
+    "dropFilesOrFolders": "Drop files or folders here, or",
+    "dropFiles": "Drop files here, or",
+    "browse": "Browse",
+    "addFolder": "Add Folder",
+    "clear": "Clear",
+    "clearAll": "Clear all",
+    "useDefault": "Use default",
+    "queuedSingular": "1 item queued",
+    "queuedPlural": "{{count}} items queued",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeItem": "Remove item",
+    "removeFile": "Remove file",
+    "readingMetadata": "Reading file metadata...",
+    "pageSingular": "1 page",
+    "pagePlural": "{{count}} pages",
+    "bookmarks": "{{count}} bookmarks",
+    "maxPages": "Max {{count}}",
+    "filesSequenceHint": "Files are processed locally in sequence.",
+    "folderPlaceholder": "Choose or drop a folder path...",
+    "outputPlaceholder": "Auto-generated beside input",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "resolvedSequence": "Resolved sequence ({{count}} files)",
+    "resolvingOutput": "Resolving output...",
+    "outputPrefix": "Output:",
+    "running": "Running...",
+    "processingLocally": "Processing locally...",
+    "installPluginFirst": "Install Plugin First",
+    "confirmPreview": "Confirm Preview",
+    "confirmOverwrite": "Confirm Overwrite",
+    "moveToRecycleBin": "Move {{count}} to Recycle Bin",
+    "dryRunReadyRecycle": "Ready to move {{count}} item(s) to the Windows Recycle Bin",
+    "dryRunReadyApply": "Ready to apply changes to {{count}} selected item(s)",
+    "dryRunHint": "Review the preview above and confirm below to unlock execution.",
+    "dryRunCheckbox": "I have reviewed the dry-run preview and want to proceed",
+    "overwriteTitle": "Destination already exists",
+    "overwriteHint": "Choose another output path or confirm replacing the existing file.",
+    "overwriteCheckbox": "Confirm overwrite of existing output file(s)",
+    "statusIdle": "Idle",
+    "statusCompleted": "Completed",
+    "statusFailed": "Failed",
+    "statusRunning": "Running · {{percent}}%",
+    "viewLogs": "View logs",
+    "copyLogs": "Copy logs",
+    "copied": "Copied",
+    "noLogs": "No log entries yet.",
+    "copyText": "Copy Text",
+    "showInExplorer": "Show in Explorer",
+    "openFile": "Open File",
+    "show": "Show",
+    "open": "Open",
+    "liveArabicPreview": "Live Repaired Arabic Preview",
+    "copy": "Copy",
+    "nonDestructiveDefault": "Original input files are never modified."
+  },
+  "settings": {
+    "title": "Settings & Plugins",
+    "subtitle": "Manage language, on-demand local binaries, AI models, and engine diagnostics.",
+    "rescan": "Re-scan",
+    "languageHeading": "Language",
+    "languageLabel": "Interface Language",
+    "languageDesc": "Switch between English and Arabic (with automatic RTL layout).",
+    "optionalEngines": "Optional Engines",
+    "localAiModels": "Local AI Models",
+    "engineStorage": "Engine & Storage",
+    "installed": "Installed",
+    "installedSize": "Installed · {{size}}",
+    "installedOfficeCom": "Installed · MS Office COM",
+    "installedPath": "Installed · System PATH",
+    "notInstalled": "Not installed",
+    "usedBy": "Used by {{tools}}.",
+    "install": "Install",
+    "installing": "Installing...",
+    "installPortable": "Install Portable",
+    "remove": "Remove",
+    "clearRecent": "Clear Recent History",
+    "resetPrefs": "Reset Preferences",
+    "clearedRecentMsg": "Cleared recent tools history.",
+    "resetPrefsMsg": "Reset remembered tool preferences.",
+    "removedPluginMsg": "Removed managed {{name}} files from AppData.",
+    "whisperSmall": "Small",
+    "whisperMedium": "Medium",
+    "whisperLarge": "Large"
+  },
+  "manual": {
+    "badge": "Documentation",
+    "title": "User Manual",
+    "subtitle": "Everything you need to run all {{count}} offline utilities safely on Windows.",
+    "tabAll": "All Sections",
+    "tabGettingStarted": "Getting Started",
+    "tabSafety": "Safety Guarantees",
+    "tabPlugins": "Plugins & AI Models",
+    "tabReference": "Tool Reference ({{count}})",
+    "s1Title": "1. Getting Started",
+    "s1LaunchTitle": "First Launch & Local Engine",
+    "s1LaunchBody": "PyHacks automatically starts a local Python (FastAPI) server on an open 127.0.0.1 loopback port when opened. Once the sidebar dot turns green (Ready), every tool runs 100% offline on your PC and shuts down cleanly on exit.",
+    "s1DropTitle": "Drag-and-Drop & Native Pickers",
+    "s1DropBody": "Drop local files or entire folders from Windows Explorer onto any open tool, or click the dropzone to open the native file picker. Native OS paths are passed directly to Python with zero browser uploads.",
+    "s1SearchTitle": "Quick Search (Ctrl+K) & Favorites",
+    "s1SearchBody": "Press Ctrl+K anywhere in the app to search all 51 tools instantly by name, description, or section. Hover over any tool card and click the star icon to pin it to Favorites and Home.",
+    "s2Title": "2. Safety Guarantees",
+    "s2NonDestructiveTitle": "Non-Destructive Outputs",
+    "s2NonDestructiveBody": "Original source files are never modified. Output files are written beside your input with safe suffixes and previewed in the bottom action bar before execution.",
+    "s2OverwriteTitle": "Overwrite Confirmation Gate",
+    "s2OverwriteBody": "Exclusive file creation is enforced by default. If the destination file already exists, execution stays locked until you choose another path or explicitly check the overwrite confirmation box.",
+    "s2DryRunTitle": "Mandatory Dry-Run Previews",
+    "s2DryRunBody": "Batch-modifying tools (Smart Bulk Renamer, Downloads Auto-Sorter, Duplicate File Finder, Empty Folder & Junk Cleaner) display an interactive preview table first and require confirmation before running.",
+    "s2RecycleTitle": "Windows Recycle Bin Protection (send2trash)",
+    "s2RecycleBody": "Cleanup tools never permanently erase data. Selected duplicates, empty folders, and junk files are moved safely to the Windows Recycle Bin so they remain recoverable.",
+    "s3Title": "3. On-Demand Plugins & AI Models",
+    "s3Intro": "Heavy binaries and local AI models are excluded from the base installer. Open Settings (or click the inline prompt inside a tool) to download them into %APPDATA%\\PyHacks with a live progress bar, or click Remove anytime to reclaim disk space.",
+    "colPlugin": "Plugin / Model",
+    "colSize": "Size",
+    "colUsedBy": "Used By",
+    "s4Title": "4. Tool Reference ({{count}} Tools)",
+    "filterPlaceholder": "Filter tool reference...",
+    "colTool": "Tool",
+    "colWhatItDoes": "What It Does",
+    "colRequiredPlugin": "Plugin",
+    "none": "None"
+  },
+  "panels": {
+    "pluginRequired": "Plugin Required: {{name}}",
+    "pluginInstallNote": "Installs locally into %APPDATA%\\PyHacks and can be removed anytime in Settings.",
+    "installPlugin": "Install {{name}}",
+    "renamePreviewTitle": "Before / After Rename Preview",
+    "sortPreviewTitle": "Move Plan Preview",
+    "junkPreviewTitle": "Empty Folders & Junk Preview",
+    "selectedCount": "{{selected}} of {{total}} item(s) selected for execution.",
+    "selectAll": "All",
+    "selectNone": "None",
+    "colBefore": "Before",
+    "colAfter": "After",
+    "colStatus": "Status",
+    "colFile": "File",
+    "colCategory": "Category",
+    "colDestination": "Destination",
+    "colType": "Type",
+    "colRelPath": "Relative Path",
+    "colSize": "Size",
+    "collision": "Collision",
+    "rename": "Rename",
+    "unchanged": "Unchanged",
+    "emptyDir": "Empty Dir",
+    "junk": "Junk",
+    "dupGroupsTitle": "SHA-256 Duplicate Groups ({{count}})",
+    "dupGroupsDesc": "Check duplicate copies to move to the Windows Recycle Bin ({{count}} selected · {{size}}).",
+    "autoSelectCopies": "Auto-Select Copies",
+    "allCopiesChecked": "Warning: all copies checked!",
+    "keep": "Keep",
+    "recycleBin": "Recycle Bin",
+    "modified": "Modified {{date}}",
+    "copiesMeta": "{{size}} each · {{count}} copies",
+    "diskTitle": "Disk Space Breakdown",
+    "diskDesc": "Total: {{total}} · Click any folder to drill down.",
+    "folderTree": "Folder Tree",
+    "largestFiles": "Largest Files ({{count}})",
+    "noSubItems": "No deeper sub-items captured at this tree depth.",
+    "filesCount": "{{count}} files",
+    "qrUrlText": "URL / Text",
+    "qrWifi": "Wi-Fi",
+    "qrVcard": "Contact (vCard)",
+    "qrPreviewTitle": "Live QR Preview",
+    "qrPreviewDesc": "Scannable preview updates automatically as you type.",
+    "qrEmpty": "Enter URL, Wi-Fi details, or Contact info to preview your QR code.",
+    "pageEditorTitle": "Visual Page Editor",
+    "pageEditorDesc": "Click Rotate (+90°) or Delete on individual pages.",
+    "clearEdits": "Clear Edits",
+    "renderingThumbs": "Rendering page thumbnails...",
+    "delete": "Delete",
+    "reorderTitle": "Drag & Drop Page Order",
+    "reorderDesc": "Drag page cards or use arrow buttons to reorder pages.",
+    "reverseOrder": "Reverse Order",
+    "loadingThumbs": "Loading page thumbnails...",
+    "placementTitle": "Visual Page Placement (Page {{page}})",
+    "placementDesc": "Click anywhere on the page preview to position {{label}} ({{x}}%, {{y}}%).",
+    "renderingPage": "Rendering page {{page}}...",
+    "formsTitle": "Detected PDF Form Fields ({{count}})",
+    "formsDescFound": "Edit interactive AcroForm fields directly before saving.",
+    "formsDescEmpty": "No interactive AcroForm fields detected — you can still stamp a PNG signature below.",
+    "inspectingForms": "Inspecting form widgets...",
+    "checked": "Checked",
+    "redactTitle": "Draw Redaction Boxes (Page {{page}} of {{total}})",
+    "redactDesc": "Drag to mark sensitive regions for permanent pixel + text destruction ({{count}} box(es) total).",
+    "prev": "Prev",
+    "next": "Next",
+    "compareTitle": "Comparison Results",
+    "compareDesc": "Side-by-side visual diff sheets (Original | Red Highlight | Modified) & unified text diff.",
+    "identical": "Identical",
+    "pixelsChanged": "{{percent}}% pixels changed",
+    "idScannerTitle": "4-Corner Perspective Alignment",
+    "idScannerDesc": "Auto-detected via OpenCV — fine-tune any corner handle before warping.",
+    "frontSide": "Front Side",
+    "backSide": "Back Side",
+    "dragCornersHint": "Drag the 4 green corner handles to align card edges",
+    "blurRegionsTitle": "Drag to Select Regions ({{count}})",
+    "blurRegionsDesc": "Draw boxes over faces, usernames, or private info in the screenshot.",
+    "screenOcrTitle": "Screen Snipping Capture",
+    "screenOcrDesc": "Capture your monitor, drag a selection over any text, and run OCR.",
+    "captureNow": "Capture Now",
+    "captureIn3s": "Capture in 3s",
+    "extractedOcrText": "Extracted OCR Text",
+    "copyToClipboard": "Copy to Clipboard",
+    "copiedBang": "Copied!"
+  },
+  "plugins": {
+    "ffmpeg": "FFmpeg",
+    "tesseract": "Tesseract OCR (English + Arabic)",
+    "libreoffice": "LibreOffice / MS Office",
+    "rembg_u2net": "Background Remover Model (u2net ONNX)",
+    "whisper_models": "Offline Whisper Model (faster-whisper)"
+  },
+  "tools": {
+    "pdf_to_word": {
+      "title": "PDF → Word",
+      "description": "Convert a PDF document into an editable .docx Word file alongside the original."
+    },
+    "images_to_pdf": {
+      "title": "Images → Single PDF",
+      "description": "Assemble JPG, PNG, WebP, HEIC, TIFF, BMP, GIF, and PSD images into one PDF with EXIF auto-rotate and natural sorting."
+    },
+    "pdf_to_images": {
+      "title": "PDF → Images",
+      "description": "Render all pages or a custom page range from a PDF into PNG or JPG images at selectable DPI."
+    },
+    "image_format_swapper": {
+      "title": "Image Format Swapper",
+      "description": "Batch-convert .webp, .heic, .avif, .png, and .jpg images into a new output folder."
+    },
+    "tabular_converter": {
+      "title": "CSV ↔ Excel ↔ JSON",
+      "description": "Convert between CSV, Excel (.xlsx), and JSON with UTF-8-SIG export so Arabic opens cleanly in Excel."
+    },
+    "markdown_to_pdf": {
+      "title": "Markdown / Text → Styled PDF",
+      "description": "Convert .md or .txt files into clean multi-page styled PDFs."
+    },
+    "video_to_media": {
+      "title": "Video → Audio (MP3) / GIF",
+      "description": "Extract MP3 audio or generate palette-optimized GIF clips using on-demand FFmpeg."
+    },
+    "office_to_pdf": {
+      "title": "Office & RTF → PDF (Batch)",
+      "description": "Batch-export Word, Excel, PowerPoint, and RTF files to PDF via Windows Office COM or LibreOffice."
+    },
+    "pdf_to_excel": {
+      "title": "PDF → Excel",
+      "description": "Extract tables from PDF pages directly into an Excel (.xlsx) workbook."
+    },
+    "pdf_to_pptx": {
+      "title": "PDF → PowerPoint (PPTX)",
+      "description": "Convert PDF pages into crisp PowerPoint (.pptx) slides with optional text speaker notes."
+    },
+    "offline_transcriber": {
+      "title": "Offline Transcription (Audio/Video → TXT/SRT)",
+      "description": "Transcribe Arabic & English audio/video offline to .txt and .srt subtitles using faster-whisper."
+    },
+    "merge_pdfs": {
+      "title": "Merge PDFs",
+      "description": "Combine multiple PDFs or an entire folder into one document with natural sorting and bookmarks."
+    },
+    "pdf_page_extractor": {
+      "title": "Extract Page Range",
+      "description": "Extract a range of pages from a PDF into a separate file without modifying the original."
+    },
+    "pdf_compressor": {
+      "title": "PDF Compressor",
+      "description": "Reduce PDF file size using lossless stream compression or strong image downsampling."
+    },
+    "pdf_page_rotator_deleter": {
+      "title": "Page Rotator & Deleter",
+      "description": "Inspect page thumbnails, rotate specific pages (90°/180°/270°), or delete unwanted pages."
+    },
+    "pdf_splitter": {
+      "title": "Split Every N Pages / Bookmarks",
+      "description": "Slice a PDF into fixed N-page chunks or split automatically by top-level bookmark chapters."
+    },
+    "pdf_password": {
+      "title": "PDF Password Lock / Unlock",
+      "description": "Protect a PDF with AES-256 encryption or unlock a password-protected PDF."
+    },
+    "pdf_watermark": {
+      "title": "Watermark / Stamp Adder",
+      "description": "Overlay customizable text stamps or page numbers with opacity, rotation, and position controls."
+    },
+    "pdf_extract_assets": {
+      "title": "Extract Images & Text",
+      "description": "Dump raw UTF-8 text to a .txt file and/or export all embedded images into a dedicated subfolder."
+    },
+    "pdf_ocr": {
+      "title": "OCR Searchable PDF",
+      "description": "Embed an invisible searchable text layer into scanned PDFs using Tesseract OCR (English + Arabic)."
+    },
+    "pdf_crop": {
+      "title": "Crop & Resize PDF",
+      "description": "Trim page margins (in mm) or normalize PDF pages to A4, Letter, A5, Legal, or custom sizes."
+    },
+    "pdf_reorder_insert": {
+      "title": "Reorder & Insert PDF Pages",
+      "description": "Drag-and-drop reorder pages visually and optionally insert pages from a second PDF."
+    },
+    "pdf_number_pages": {
+      "title": "Number PDF Pages",
+      "description": "Stamp clean page numbers onto headers or footers with custom format, font size, and cover-page skip."
+    },
+    "pdf_add_text": {
+      "title": "Add Text to PDF",
+      "description": "Place custom text boxes or notes on specific PDF pages via coordinates or click-to-place preview."
+    },
+    "pdf_form_fill_sign": {
+      "title": "Fill & Sign PDF",
+      "description": "Populate interactive PDF AcroForm fields and stamp a transparent PNG signature onto any page."
+    },
+    "pdf_redact": {
+      "title": "True PDF Redaction",
+      "description": "Permanently destroy sensitive text and overlapping image pixels via true PDF redaction."
+    },
+    "pdf_metadata_cleaner": {
+      "title": "PDF Metadata Cleaner",
+      "description": "Strip author, title, creator, producer, timestamps, and XMP XML metadata before sharing."
+    },
+    "pdf_compare": {
+      "title": "Compare PDFs",
+      "description": "Compare two PDF documents with unified text diffs and red-highlighted visual pixel diff sheets."
+    },
+    "pdf_nup_booklet": {
+      "title": "N-up & Booklet Layout",
+      "description": "Impose 2-up or 4-up pages per sheet, or reorder pages into a saddle-stitch folded booklet."
+    },
+    "pdf_repair_flatten": {
+      "title": "Repair & Flatten PDF",
+      "description": "Rebuild broken xref tables on damaged PDFs or permanently flatten form fields and annotations."
+    },
+    "pdf_grayscale_print": {
+      "title": "Grayscale / Print-Ready PDF",
+      "description": "Convert PDF pages to true grayscale to save ink and normalize mixed page sizes onto A4 or Letter."
+    },
+    "image_resizer_compressor": {
+      "title": "Batch Resizer & Compressor",
+      "description": "Resize batches by max dimensions or binary-search JPEG/WebP quality to stay under a target KB limit."
+    },
+    "exif_stripper": {
+      "title": "Metadata (EXIF) Stripper",
+      "description": "Copy pure pixel data into fresh images with all EXIF, camera, and GPS tags removed."
+    },
+    "image_collage": {
+      "title": "Image Grid / Collage Maker",
+      "description": "Arrange 2 to 9 photos into a clean grid collage (2×1, 2×2, 3×3) with spacing and background color."
+    },
+    "id_passport_photo": {
+      "title": "ID / Passport Photo Maker",
+      "description": "Crop portraits to standard ID/passport ratios and tile print-ready copies onto a 300 DPI A4 sheet."
+    },
+    "id_card_scanner": {
+      "title": "ID Card Scanner",
+      "description": "Auto-detect or drag 4 corners to perspective-warp front & back ID photos onto one printable A4 page."
+    },
+    "image_blur_pixelate": {
+      "title": "Blur / Pixelate Regions",
+      "description": "Drag-to-select rectangular regions on screenshots or photos to pixelate or blur sensitive areas."
+    },
+    "video_toolkit": {
+      "title": "Compress, Trim & Merge Video",
+      "description": "Lossless stream-copy trim, concat merge, and 2-pass target-size video compression via FFmpeg."
+    },
+    "background_remover": {
+      "title": "Background Remover (AI)",
+      "description": "Remove photo backgrounds locally using the on-demand u2net ONNX neural model."
+    },
+    "smart_bulk_renamer": {
+      "title": "Smart Bulk Renamer",
+      "description": "Rename files with prefix/suffix, regex find/replace, date prepend, and sequential numbering with preview."
+    },
+    "downloads_auto_sorter": {
+      "title": "Downloads Folder Auto-Sorter",
+      "description": "Organize loose files into categorized subfolders with dry-run preview and an undo manifest."
+    },
+    "duplicate_file_finder": {
+      "title": "Duplicate File Finder",
+      "description": "Find exact duplicates via size grouping + SHA-256 hashing and send copies safely to the Recycle Bin."
+    },
+    "empty_junk_cleaner": {
+      "title": "Empty Folder & Junk Cleaner",
+      "description": "Find empty folders and temp/junk files, preview selections, and move them safely to the Recycle Bin."
+    },
+    "quick_zip_batch": {
+      "title": "Quick Zip / Unzip Batch",
+      "description": "Zip each selected subfolder into its own .zip archive or batch-extract multiple .zip files."
+    },
+    "disk_space_analyzer": {
+      "title": "Disk Space Analyzer",
+      "description": "Fast read-only recursive scan showing largest folders and files in a drill-down breakdown tree."
+    },
+    "file_encrypt_decrypt": {
+      "title": "File Encrypt / Decrypt (AES-256)",
+      "description": "Password-based authenticated AES-256-GCM encryption saving to .enc without modifying originals."
+    },
+    "checksum_verifier": {
+      "title": "Checksum Verifier (SHA-256 / MD5)",
+      "description": "Compute streaming SHA-256, SHA-512, and MD5 hashes and verify integrity against an expected hash."
+    },
+    "qr_generator": {
+      "title": "QR Code Generator",
+      "description": "Generate crisp PNG QR codes for URLs/Text, Wi-Fi networks, and Contact vCards with live preview."
+    },
+    "arabic_text_fixer": {
+      "title": "Arabic Text Fixer",
+      "description": "Repair broken UTF-8/CP1256 mojibake, normalize Unicode NFKC forms, and fix reversed Arabic from PDFs."
+    },
+    "exam_worksheet_generator": {
+      "title": "Exam & Worksheet Generator",
+      "description": "Import a CSV, JSON, or Markdown question bank and export shuffled forms (A/B/C) with answer keys."
+    },
+    "screen_region_ocr": {
+      "title": "Screen-Region OCR (Snip to Clipboard)",
+      "description": "Capture your screen, drag over any English or Arabic text, run Tesseract OCR, and copy to clipboard."
+    }
+  },
+  "fields": {},
+  "toolFields": {}
+}

@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --background: 240 6% 7%;
+    --foreground: 240 5% 96%;
+    --card: 240 6% 10%;
+    --card-foreground: 240 5% 96%;
+    --primary: 240 5% 96%;
+    --primary-foreground: 240 6% 7%;
+    --secondary: 240 6% 13%;
+    --secondary-foreground: 240 5% 96%;
+    --muted: 240 6% 10%;
+    --muted-foreground: 240 3% 57%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 240 5% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 240 5% 96%;
+    --border: 240 5% 16%;
+    --input: 240 5% 16%;
+    --ring: 217 91% 60%;
+    --radius: 6px;
+  }
+
+  * {
+    border-color: #26262A;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    background-color: #111113;
+    color: #F4F4F5;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans text-body-md;
+  }
+
+  html[lang="ar"] body {
+    font-family: "IBM Plex Sans Arabic", "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+}
+
+/* Quiet matte scrollbars for Windows desktop feel */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34343A;
+}

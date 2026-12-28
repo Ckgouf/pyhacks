@@ -1,0 +1,703 @@
+{
+  "app": {
+    "name": "PyHacks",
+    "startingTitle": "جارٍ تشغيل PyHacks",
+    "startingSubtitle": "جارٍ تشغيل محرك بايثون المحلي على 127.0.0.1...",
+    "backendUnavailable": "محرك بايثون المحلي غير متاح",
+    "retryBackend": "إعادة تشغيل المحرك",
+    "loadingTools": "جارٍ تحميل الأدوات..."
+  },
+  "nav": {
+    "searchTrigger": "البحث في الأدوات...",
+    "home": "الرئيسية",
+    "favorites": "المفضلة",
+    "settings": "الإعدادات",
+    "manual": "دليل الاستخدام",
+    "ready": "جاهز",
+    "starting": "جارٍ التشغيل...",
+    "engineError": "خطأ في المحرك",
+    "restartBackend": "إعادة تشغيل محرك بايثون"
+  },
+  "sections": {
+    "converters": {
+      "title": "المحولات",
+      "description": "تحويل المستندات والصور والجداول وملفات Markdown والوسائط بين الصيغ محلياً."
+    },
+    "pdf_lifehacks": {
+      "title": "أدوات PDF",
+      "description": "دمج وتقسيم واستخراج وضغط وتدوير وإضافة علامة مائية وقفل وتنقيح والتعرف الضوئي لملفات PDF."
+    },
+    "image_media": {
+      "title": "الصور والوسائط",
+      "description": "تغيير الحجم والضغط، حذف بيانات EXIF، تجميع الصور، تحضير صور الهوية، ومعالجة الفيديو."
+    },
+    "files_cleanup": {
+      "title": "الملفات والتنظيف",
+      "description": "إعادة التسمية الجماعية، فرز التنزيلات، إيجاد المكررات، التنظيف الآمن لسلة المحذوفات، والضغط الدفعي."
+    },
+    "text_utilities": {
+      "title": "أدوات مساعدة",
+      "description": "أدوات خفيفة وسريعة لرموز QR وإصلاح النصوص العربية وتوليد الاختبارات والتقاط النصوص."
+    }
+  },
+  "filters": {
+    "all": "الكل",
+    "organize": "تنظيم",
+    "convert": "تحويل وتحرير",
+    "security": "أمان وخصوصية",
+    "print": "طباعة ومقارنة",
+    "documents": "مستندات",
+    "images": "صور",
+    "data_media": "بيانات ووسائط",
+    "optimize": "تحسين",
+    "layout": "تخطيط وهوية",
+    "privacy_video": "خصوصية وفيديو",
+    "cleanup": "تنظيف",
+    "privacy": "تشفير وتحقق"
+  },
+  "overview": {
+    "homeTitle": "الرئيسية",
+    "homeSubtitle": "{{count}} أداة بايثون محلية جاهزة على جهازك. اضغط {{shortcut}} للانتقال السريع لأي أداة.",
+    "favoritesHeading": "المفضلة",
+    "recentHeading": "المستخدمة مؤخراً",
+    "browseSections": "تصفح الأقسام",
+    "favoritesSubtitle": "أدواتك المثبتة للوصول السريع من جميع الأقسام.",
+    "noFavoritesTitle": "لا توجد أدوات في المفضلة بعد",
+    "noFavoritesHint": "مرر المؤشر فوق أي بطاقة أداة واضغط على النجمة لتثبيتها هنا.",
+    "pinFavorite": "تثبيت في المفضلة",
+    "unpinFavorite": "إزالة من المفضلة"
+  },
+  "palette": {
+    "placeholder": "ابحث في جميع الأدوات ({{count}} أداة)...",
+    "noMatches": "لا توجد أدوات تطابق \"{{query}}\".",
+    "clearSearch": "مسح البحث",
+    "toolCountSingular": "أداة واحدة",
+    "toolCountPlural": "{{count}} أداة",
+    "hints": "↑↓ للتنقل · ↵ للفتح"
+  },
+  "workspace": {
+    "reset": "إعادة تعيين",
+    "addFavorite": "تثبيت في المفضلة",
+    "removeFavorite": "مثبتة في المفضلة",
+    "dropOverlayTitle": "أفلت الملفات أو المجلدات في {{tool}}",
+    "dropOverlaySubtitle": "يتم تمرير مسارات النظام المحلية مباشرة دون أي رفع للإنترنت",
+    "dropSingle": "أفلت {{accept}} هنا، أو",
+    "dropFilesOrFolders": "أفلت الملفات أو المجلدات هنا، أو",
+    "dropFiles": "أفلت الملفات هنا، أو",
+    "browse": "استعراض",
+    "addFolder": "إضافة مجلد",
+    "clear": "مسح",
+    "clearAll": "مسح الكل",
+    "useDefault": "استخدام المسار الافتراضي",
+    "queuedSingular": "عنصر واحد في القائمة",
+    "queuedPlural": "{{count}} عناصر في القائمة",
+    "moveUp": "تحريك لأعلى",
+    "moveDown": "تحريك لأسفل",
+    "removeItem": "إزالة العنصر",
+    "removeFile": "إزالة الملف",
+    "readingMetadata": "جارٍ قراءة بيانات الملف...",
+    "pageSingular": "صفحة واحدة",
+    "pagePlural": "{{count}} صفحة",
+    "bookmarks": "{{count}} إشارة مرجعية",
+    "maxPages": "الحد الأقصى {{count}}",
+    "filesSequenceHint": "تُعالج الملفات محلياً بالترتيب المحدد.",
+    "folderPlaceholder": "اختر أو أفلت مسار مجلد...",
+    "outputPlaceholder": "يُنشأ تلقائياً بجانب الملف الأصلي",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "resolvedSequence": "ترتيب الملفات المكتشفة ({{count}} ملف)",
+    "resolvingOutput": "جارٍ حساب مسار الإخراج...",
+    "outputPrefix": "المخرج:",
+    "running": "جارٍ التنفيذ...",
+    "processingLocally": "جارٍ المعالجة محلياً...",
+    "installPluginFirst": "ثبّت الإضافة المطلوبة أولاً",
+    "confirmPreview": "أكّد المعاينة للمتابعة",
+    "confirmOverwrite": "أكّد الاستبدال للمتابعة",
+    "moveToRecycleBin": "نقل {{count}} إلى سلة المحذوفات",
+    "dryRunReadyRecycle": "جاهز لنقل {{count}} عنصر إلى سلة محذوفات ويندوز",
+    "dryRunReadyApply": "جاهز لتطبيق التغييرات على {{count}} عنصر محدد",
+    "dryRunHint": "راجع المعاينة أعلاه ثم أكّد أدناه لتفعيل التنفيذ.",
+    "dryRunCheckbox": "راجعت المعاينة التجريبية وأرغب في المتابعة",
+    "overwriteTitle": "ملف الوجهة موجود بالفعل",
+    "overwriteHint": "اختر مساراً آخر أو أكّد استبدال الملف الموجود.",
+    "overwriteCheckbox": "أؤكد استبدال ملفات الإخراج الموجودة",
+    "statusIdle": "خامل",
+    "statusCompleted": "اكتمل",
+    "statusFailed": "فشل",
+    "statusRunning": "قيد التشغيل · {{percent}}%",
+    "viewLogs": "عرض السجلات",
+    "copyLogs": "نسخ السجلات",
+    "copied": "تم النسخ",
+    "noLogs": "لا توجد سجلات بعد.",
+    "copyText": "نسخ النص",
+    "showInExplorer": "عرض في المستكشف",
+    "openFile": "فتح الملف",
+    "show": "عرض",
+    "open": "فتح",
+    "liveArabicPreview": "معاينة النص العربي المُصلح مباشرة",
+    "copy": "نسخ",
+    "nonDestructiveDefault": "لا يتم تعديل الملفات الأصلية أبداً."
+  },
+  "settings": {
+    "title": "الإعدادات والإضافات",
+    "subtitle": "إدارة اللغة والأدوات الاختيارية ونماذج الذكاء الاصطناعي وتشخيص المحرك.",
+    "rescan": "إعادة الفحص",
+    "languageHeading": "اللغة",
+    "languageLabel": "لغة الواجهة",
+    "languageDesc": "التبديل بين الإنجليزية والعربية مع قلب الواجهة تلقائياً (RTL).",
+    "optionalEngines": "المحركات الاختيارية",
+    "localAiModels": "نماذج الذكاء الاصطناعي المحلية",
+    "engineStorage": "المحرك والتخزين",
+    "installed": "مثبّت",
+    "installedSize": "مثبّت · {{size}}",
+    "installedOfficeCom": "مثبّت · MS Office COM",
+    "installedPath": "مثبّت · مسار النظام",
+    "notInstalled": "غير مثبّت",
+    "usedBy": "يُستخدم بواسطة: {{tools}}.",
+    "install": "تثبيت",
+    "installing": "جارٍ التثبيت...",
+    "installPortable": "تثبيت نسخة محمولة",
+    "remove": "إزالة",
+    "clearRecent": "مسح سجل الأدوات الأخيرة",
+    "resetPrefs": "إعادة تعيين التفضيلات",
+    "clearedRecentMsg": "تم مسح سجل الأدوات المستخدمة مؤخراً.",
+    "resetPrefsMsg": "تمت إعادة تعيين تفضيلات الأدوات المحفوظة.",
+    "removedPluginMsg": "تمت إزالة ملفات {{name}} من AppData.",
+    "whisperSmall": "صغير (Small)",
+    "whisperMedium": "متوسط (Medium)",
+    "whisperLarge": "كبير (Large)"
+  },
+  "manual": {
+    "badge": "التوثيق",
+    "title": "دليل الاستخدام",
+    "subtitle": "كل ما تحتاجه لتشغيل جميع الأدوات المحلية ({{count}} أداة) بأمان على ويندوز.",
+    "tabAll": "جميع الأقسام",
+    "tabGettingStarted": "البداية السريعة",
+    "tabSafety": "ضمانات الأمان",
+    "tabPlugins": "الإضافات ونماذج الذكاء",
+    "tabReference": "مرجع الأدوات ({{count}})",
+    "s1Title": "1. البداية السريعة",
+    "s1LaunchTitle": "التشغيل الأول والمحرك المحلي",
+    "s1LaunchBody": "عند فتح PyHacks، يبدأ التطبيق تلقائياً خادم بايثون محلي (FastAPI) على منفذ 127.0.0.1 مفتوح. بمجرد تحول المؤشر في أسفل القائمة الجانبية إلى اللون الأخضر (جاهز)، تصبح جميع الأدوات جاهزة للعمل بدون إنترنت، ويتوقف المحرك تلقائياً عند إغلاق النافذة.",
+    "s1DropTitle": "السحب والإفلات ومنتقي الملفات الأصلي",
+    "s1DropBody": "اسحب الملفات أو المجلدات مباشرة من مستكشف ويندوز وأفلتها في أي أداة، أو اضغط على منطقة الإفلات لاختيار الملفات. تُرسل مسارات ويندوز مباشرة إلى المحرك المحلي دون نسخ أو رفع للمتصفح.",
+    "s1SearchTitle": "البحث السريع (Ctrl+K) والمفضلة",
+    "s1SearchBody": "اضغط Ctrl+K من أي مكان للبحث الفوري في جميع الأدوات الـ 51. مرر المؤشر فوق أي بطاقة أداة واضغط على النجمة لتثبيتها في المفضلة والصفحة الرئيسية.",
+    "s2Title": "2. ضمانات الأمان",
+    "s2NonDestructiveTitle": "مخرجات غير تدميرية افتراضياً",
+    "s2NonDestructiveBody": "لا يتم تعديل الملفات الأصلية إطلاقاً. تُحفظ المخرجات كملفات جديدة بجانب المصدر ويظهر المسار الكامل في شريط التنفيذ قبل التشغيل.",
+    "s2OverwriteTitle": "بوابة تأكيد الاستبدال",
+    "s2OverwriteBody": "يُطبّق التطبيق الإنشاء الحصري افتراضياً. إذا كان ملف الوجهة موجوداً مسبقاً، يظل زر التشغيل مغلقاً حتى تختار مساراً آخر أو تؤكد الاستبدال يدوياً.",
+    "s2DryRunTitle": "معاينة تجريبية إلزامية قبل التعديل",
+    "s2DryRunBody": "أدوات التعديل والتنظيف الدفعي (إعادة التسمية الذكية، فرز التنزيلات، كاشف المكررات، منظف المجلدات الفارغة) تعرض جدول معاينة تفاعلياً ولا تسمح بالتنفيذ إلا بعد المراجعة والتأكيد.",
+    "s2RecycleTitle": "حماية سلة محذوفات ويندوز (send2trash)",
+    "s2RecycleBody": "لا تقوم أدوات التنظيف بالحذف النهائي أبداً، بل تنقل العناصر المحددة بأمان إلى سلة محذوفات ويندوز ليمكنك استعادتها في أي وقت.",
+    "s3Title": "3. الإضافات الاختيارية ونماذج الذكاء الاصطناعي",
+    "s3Intro": "لإبقاء حجم المثبّت صغيراً، لا تُدمج البرامج الثقيلة ونماذج الذكاء الاصطناعي افتراضياً. افتح الإعدادات (أو بطاقة التثبيت داخل الأداة) لتنزيلها في %APPDATA%\\PyHacks مع شريط تقدم مباشر، أو اضغط إزالة في أي وقت لاستعادة المساحة.",
+    "colPlugin": "الإضافة / النموذج",
+    "colSize": "الحجم",
+    "colUsedBy": "تُستخدم في",
+    "s4Title": "4. مرجع الأدوات ({{count}} أداة)",
+    "filterPlaceholder": "تصفية مرجع الأدوات...",
+    "colTool": "الأداة",
+    "colWhatItDoes": "الوظيفة",
+    "colRequiredPlugin": "الإضافة المطلوبة",
+    "none": "لا يوجد"
+  },
+  "panels": {
+    "pluginRequired": "إضافة مطلوبة: {{name}}",
+    "pluginInstallNote": "تُثبّت محلياً داخل %APPDATA%\\PyHacks ويمكن إزالتها في أي وقت من الإعدادات.",
+    "installPlugin": "تثبيت {{name}}",
+    "renamePreviewTitle": "معاينة إعادة التسمية (قبل / بعد)",
+    "sortPreviewTitle": "معاينة خطة النقل والفرز",
+    "junkPreviewTitle": "معاينة المجلدات الفارغة والملفات المؤقتة",
+    "selectedCount": "تم تحديد {{selected}} من أصل {{total}} عنصر للتنفيذ.",
+    "selectAll": "تحديد الكل",
+    "selectNone": "إلغاء الكل",
+    "colBefore": "قبل",
+    "colAfter": "بعد",
+    "colStatus": "الحالة",
+    "colFile": "الملف",
+    "colCategory": "التصنيف",
+    "colDestination": "الوجهة",
+    "colType": "النوع",
+    "colRelPath": "المسار النسبي",
+    "colSize": "الحجم",
+    "collision": "تعارض",
+    "rename": "إعادة تسمية",
+    "unchanged": "دون تغيير",
+    "emptyDir": "مجلد فارغ",
+    "junk": "ملف مؤقت",
+    "dupGroupsTitle": "مجموعات المكررات عبر SHA-256 ({{count}})",
+    "dupGroupsDesc": "حدد النسخ المكررة لنقلها إلى سلة محذوفات ويندوز ({{count}} محدد · {{size}}).",
+    "autoSelectCopies": "تحديد النسخ تلقائياً",
+    "allCopiesChecked": "تنبيه: جميع النسخ محددة!",
+    "keep": "إبقاء",
+    "recycleBin": "سلة المحذوفات",
+    "modified": "آخر تعديل {{date}}",
+    "copiesMeta": "{{size}} لكل نسخة · {{count}} نسخ",
+    "diskTitle": "تحليل مساحة القرص",
+    "diskDesc": "الإجمالي: {{total}} · اضغط على أي مجلد لاستعراض محتواه.",
+    "folderTree": "شجرة المجلدات",
+    "largestFiles": "أكبر الملفات ({{count}})",
+    "noSubItems": "لا توجد عناصر فرعية أعمق في هذا المستوى.",
+    "filesCount": "{{count}} ملف",
+    "qrUrlText": "رابط / نص",
+    "qrWifi": "شبكة Wi-Fi",
+    "qrVcard": "بطاقة اتصال (vCard)",
+    "qrPreviewTitle": "معاينة رمز QR المباشرة",
+    "qrPreviewDesc": "تتحدث المعاينة القابلة للمسح تلقائياً أثناء الكتابة.",
+    "qrEmpty": "أدخل رابطاً أو بيانات Wi-Fi أو جهة اتصال لمعاينة رمز QR.",
+    "pageEditorTitle": "محرر الصفحات المرئي",
+    "pageEditorDesc": "اضغط تدوير (+90°) أو حذف على كل صفحة بشكل مستقل.",
+    "clearEdits": "مسح التعديلات",
+    "renderingThumbs": "جارٍ عرض مصغرات الصفحات...",
+    "delete": "حذف",
+    "reorderTitle": "إعادة ترتيب الصفحات بالسحب والإفلات",
+    "reorderDesc": "اسحب بطاقات الصفحات أو استخدم الأسهم لتغيير الترتيب.",
+    "reverseOrder": "عكس الترتيب",
+    "loadingThumbs": "جارٍ تحميل مصغرات الصفحات...",
+    "placementTitle": "تحديد الموضع المرئي (صفحة {{page}})",
+    "placementDesc": "اضغط في أي مكان على الصفحة لتحديد موضع {{label}} ({{x}}%، {{y}}%).",
+    "renderingPage": "جارٍ عرض الصفحة {{page}}...",
+    "formsTitle": "حقول نموذج PDF المكتشفة ({{count}})",
+    "formsDescFound": "عدّل حقول AcroForm التفاعلية مباشرة قبل الحفظ.",
+    "formsDescEmpty": "لم يتم اكتشاف حقول نموذج تفاعلية — يمكنك مع ذلك إضافة توقيع PNG أدناه.",
+    "inspectingForms": "جارٍ فحص حقول النموذج...",
+    "checked": "محدد",
+    "redactTitle": "رسم مربعات التنقيح (صفحة {{page}} من {{total}})",
+    "redactDesc": "اسحب لتحديد المناطق الحساسة لإزالتها نهائياً ({{count}} مربع).",
+    "prev": "السابق",
+    "next": "التالي",
+    "compareTitle": "نتائج المقارنة",
+    "compareDesc": "مقارنة مرئية جنباً إلى جنب وفروق النصوص الموحدة.",
+    "identical": "متطابق",
+    "pixelsChanged": "تغيير {{percent}}% من البكسلات",
+    "idScannerTitle": "محاذاة الزوايا الأربع للبطاقة",
+    "idScannerDesc": "اكتشاف تلقائي عبر OpenCV — يمكنك ضبط الزوايا الأربع بدقة قبل التصحيح.",
+    "frontSide": "الوجه الأمامي",
+    "backSide": "الوجه الخلفي",
+    "dragCornersHint": "اسحب المقابض الخضراء الأربع لمحاذاة حواف البطاقة",
+    "blurRegionsTitle": "اسحب لتحديد المناطق ({{count}})",
+    "blurRegionsDesc": "ارسم مربعات فوق الوجوه أو المعلومات الحساسة لطمسها أو بكسلتها.",
+    "screenOcrTitle": "التقاط منطقة من الشاشة (OCR)",
+    "screenOcrDesc": "التقط شاشتك، اسحب مربعاً فوق أي نص، ثم شغّل التعرف الضوئي.",
+    "captureNow": "التقاط الآن",
+    "captureIn3s": "التقاط بعد 3 ثوانٍ",
+    "extractedOcrText": "النص المستخرج عبر OCR",
+    "copyToClipboard": "نسخ للحافظة",
+    "copiedBang": "تم النسخ!"
+  },
+  "plugins": {
+    "ffmpeg": "FFmpeg",
+    "tesseract": "Tesseract OCR (العربية والإنجليزية)",
+    "libreoffice": "LibreOffice / MS Office",
+    "rembg_u2net": "نموذج إزالة الخلفية (u2net ONNX)",
+    "whisper_models": "نموذج التفريغ الصوتي Whisper (faster-whisper)"
+  },
+  "tools": {
+    "pdf_to_word": {
+      "title": "PDF ← Word",
+      "description": "تحويل مستند PDF إلى ملف Word قابل للتعديل (.docx) بجانب الملف الأصلي."
+    },
+    "images_to_pdf": {
+      "title": "صور ← ملف PDF واحد",
+      "description": "تجميع صور JPG وPNG وWebP وHEIC وTIFF وBMP وGIF وPSD في ملف PDF واحد مع التدوير التلقائي والترتيب الطبيعي."
+    },
+    "pdf_to_images": {
+      "title": "PDF ← صور",
+      "description": "تحويل جميع صفحات PDF أو نطاق محدد إلى صور PNG أو JPG بدقة DPI قابلة للاختيار."
+    },
+    "image_format_swapper": {
+      "title": "محول صيغ الصور الدفعي",
+      "description": "تحويل مجموعات صور .webp و.heic و.avif و.png و.jpg إلى مجلد إخراج جديد."
+    },
+    "tabular_converter": {
+      "title": "تحويل CSV ↔ Excel ↔ JSON",
+      "description": "التحويل النظيف بين CSV وExcel (.xlsx) وJSON بترميز UTF-8-SIG لفتح النص العربي بشكل سليم في Excel."
+    },
+    "markdown_to_pdf": {
+      "title": "Markdown / نص ← PDF منسق",
+      "description": "تحويل ملفات .md أو .txt إلى مستندات PDF منسقة متعددة الصفحات."
+    },
+    "video_to_media": {
+      "title": "فيديو ← صوت MP3 / GIF",
+      "description": "استخراج صوت MP3 بجودة قابلة للاختيار أو إنشاء مقاطع GIF محسّنة باستخدام FFmpeg."
+    },
+    "office_to_pdf": {
+      "title": "أوفيس وRTF ← PDF (دفعي)",
+      "description": "تحويل ملفات Word وExcel وPowerPoint وRTF إلى PDF عبر Microsoft Office أو LibreOffice."
+    },
+    "pdf_to_excel": {
+      "title": "PDF ← Excel",
+      "description": "استخراج الجداول من صفحات PDF مباشرة إلى مصنف Excel (.xlsx)."
+    },
+    "pdf_to_pptx": {
+      "title": "PDF ← PowerPoint (PPTX)",
+      "description": "تحويل صفحات PDF إلى شرائح PowerPoint (.pptx) مع خيار نسخ النص كملاحظات للمقدم."
+    },
+    "offline_transcriber": {
+      "title": "التفريغ الصوتي المحلي (TXT / SRT)",
+      "description": "تفريغ الصوت والفيديو بالعربية والإنجليزية محلياً إلى نصوص وترجمات .srt عبر faster-whisper."
+    },
+    "merge_pdfs": {
+      "title": "دمج ملفات PDF",
+      "description": "دمج عدة ملفات PDF أو مجلد كامل في مستند واحد مع الترتيب الطبيعي وحفظ الإشارات المرجعية."
+    },
+    "pdf_page_extractor": {
+      "title": "استخراج نطاق صفحات",
+      "description": "استخراج نطاق محدد من صفحات PDF إلى ملف منفصل دون تعديل الملف الأصلي."
+    },
+    "pdf_compressor": {
+      "title": "ضاغط ملفات PDF",
+      "description": "تقليل حجم ملف PDF بالضغط الخفيف دون فقدان جودة أو الضغط القوي للصور مع عرض الحجم قبل وبعد."
+    },
+    "pdf_page_rotator_deleter": {
+      "title": "تدوير وحذف صفحات PDF",
+      "description": "معاينة مصغرات الصفحات وتدوير صفحات محددة (90°/180°/270°) أو حذف الصفحات غير المرغوبة."
+    },
+    "pdf_splitter": {
+      "title": "تقسيم PDF كل N صفحة / بالفصول",
+      "description": "تقسيم ملف PDF إلى أجزاء ثابتة أو حسب عناوين الإشارات المرجعية الرئيسية تلقائياً."
+    },
+    "pdf_password": {
+      "title": "قفل / فتح PDF بكلمة مرور",
+      "description": "حماية ملف PDF بتشفير AES-256 أو فك قفل ملف محمي بعد التحقق من كلمة المرور."
+    },
+    "pdf_watermark": {
+      "title": "إضافة علامة مائية / ختم",
+      "description": "إضافة نصوص علامة مائية أو أرقام صفحات مع التحكم بالشفافية والزاوية واللون والموضع."
+    },
+    "pdf_extract_assets": {
+      "title": "استخراج الصور والنصوص من PDF",
+      "description": "استخراج النص الخام بترميز UTF-8 إلى ملف .txt و/أو تصدير جميع الصور المضمنة إلى مجلد فرعي."
+    },
+    "pdf_ocr": {
+      "title": "تحويل PDF الممسوح لنص قابل للبحث (OCR)",
+      "description": "دمج طبقة نصية مخفية قابلة للبحث في ملفات PDF الممسوحة ضوئياً (العربية والإنجليزية)."
+    },
+    "pdf_crop": {
+      "title": "قص وتغيير مقاس صفحات PDF",
+      "description": "قص هوامش الصفحات بالمليمتر أو توحيد مقاس الصفحات إلى A4 أو Letter أو A5 أو مقاس مخصص."
+    },
+    "pdf_reorder_insert": {
+      "title": "إعادة ترتيب وإدراج صفحات PDF",
+      "description": "ترتيب الصفحات بالسحب والإفلات مرئياً مع إمكانية إدراج صفحات من ملف PDF ثانٍ في أي موضع."
+    },
+    "pdf_number_pages": {
+      "title": "ترقيم صفحات PDF",
+      "description": "طباعة أرقام صفحات أنيقة في الرأس أو التذييل مع تخصيص الصيغة وحجم الخط وتخطي الغلاف."
+    },
+    "pdf_add_text": {
+      "title": "إضافة نص إلى PDF",
+      "description": "وضع مربعات نصية أو ملاحظات على صفحات PDF محددة بالإحداثيات أو بالنقر المرئي على الصفحة."
+    },
+    "pdf_form_fill_sign": {
+      "title": "تعبئة وتوقيع نماذج PDF",
+      "description": "قراءة وتعبئة حقول نماذج PDF التفاعلية وختم توقيع PNG شفاف على أي صفحة مرئياً."
+    },
+    "pdf_redact": {
+      "title": "تنقيح وطمس حقيقي لملف PDF",
+      "description": "إزالة النصوص الحساسة والصور المتداخلة نهائياً من بنية الملف بحيث لا يمكن استرجاعها."
+    },
+    "pdf_metadata_cleaner": {
+      "title": "منظف البيانات الوصفية لـ PDF",
+      "description": "حذف اسم المؤلف والعنوان والمنشئ والتواريخ وبيانات XMP XML من ملف PDF قبل مشاركته."
+    },
+    "pdf_compare": {
+      "title": "مقارنة ملفي PDF",
+      "description": "مقارنة مستندين عبر الفروق النصية والمقارنة المرئية جنباً إلى جنب مع تظليل الاختلافات."
+    },
+    "pdf_nup_booklet": {
+      "title": "تخطيط متعدد الصفحات / كتيّب",
+      "description": "وضع صفحتين أو 4 صفحات في ورقة واحدة أو ترتيب الصفحات لطباعة كتيّب مطوي على الوجهين."
+    },
+    "pdf_repair_flatten": {
+      "title": "إصلاح وتسطيح PDF",
+      "description": "إعادة بناء الجداول التالفة في ملفات PDF أو تسطيح النماذج والتعليقات بشكل دائم."
+    },
+    "pdf_grayscale_print": {
+      "title": "تحويل PDF لتدرج الرمادي / للطباعة",
+      "description": "تحويل الصفحات إلى تدرج رمادي حقيقي لتوفير الحبر وتوحيد المقاسات على ورق A4 أو Letter."
+    },
+    "image_resizer_compressor": {
+      "title": "تغيير حجم وضغط الصور دفعياً",
+      "description": "تغيير أبعاد مجموعات الصور أو البحث التلقائي عن جودة JPEG/WebP للالتزام بحجم أقصى بالكيلوبايت."
+    },
+    "exif_stripper": {
+      "title": "حذف بيانات الصور (EXIF)",
+      "description": "نسخ بكسلات الصورة فقط إلى ملفات جديدة مع إزالة جميع بيانات الكاميرا والموقع الجغرافي GPS."
+    },
+    "image_collage": {
+      "title": "صانع شبكة وتجميع الصور",
+      "description": "ترتيب 2 إلى 9 صور في شبكة أنيقة (2×1 أو 2×2 أو 3×3) مع تخصيص المسافات ولون الخلفية."
+    },
+    "id_passport_photo": {
+      "title": "صانع صور الهوية وجواز السفر",
+      "description": "قص الصور الشخصية بمقاسات الهوية القياسية (35×45 مم، 2×2 بوصة) وتكرارها على ورقة A4 للطباعة."
+    },
+    "id_card_scanner": {
+      "title": "ماسح بطاقة الهوية",
+      "description": "اكتشاف تلقائي أو ضبط 4 زوايا لتصحيح منظور وجهي بطاقة الهوية ودمجهما في صفحة A4 واحدة."
+    },
+    "image_blur_pixelate": {
+      "title": "طمس / بكسلة مناطق الصورة",
+      "description": "تحديد مناطق مستطيلة بالسحب على الصور ولقطات الشاشة لطمس الوجوه والبيانات الخاصة."
+    },
+    "video_toolkit": {
+      "title": "ضغط وقص ودمج الفيديو",
+      "description": "قص سريع دون إعادة ترميز، دمج مقاطع فيديو، وضغط لحجم مستهدف (16/25/50 ميجابايت) عبر FFmpeg."
+    },
+    "background_remover": {
+      "title": "إزالة خلفية الصور (ذكاء اصطناعي)",
+      "description": "إزالة خلفيات الصور محلياً باستخدام نموذج u2net ONNX عند الطلب."
+    },
+    "smart_bulk_renamer": {
+      "title": "إعادة التسمية الجماعية الذكية",
+      "description": "إعادة تسمية الملفات ببادئة/لاحقة أو استبدال نصي/Regex أو تاريخ وترقيم تسلسلي مع جدول معاينة."
+    },
+    "downloads_auto_sorter": {
+      "title": "المفرز التلقائي لمجلد التنزيلات",
+      "description": "تنظيم الملفات في مجلدات مصنفة (PDF، صور، مستندات، أرشيف...) مع معاينة وملف تراجع."
+    },
+    "duplicate_file_finder": {
+      "title": "كاشف الملفات المكررة",
+      "description": "العثور على الملفات المتطابقة عبر الحجم وبصمة SHA-256 ونقل النسخ المحددة بأمان لسلة المحذوفات."
+    },
+    "empty_junk_cleaner": {
+      "title": "منظف المجلدات الفارغة والملفات المؤقتة",
+      "description": "فحص المجلدات الفارغة والملفات المؤقتة ومعاينتها ونقل المحدد منها إلى سلة محذوفات ويندوز."
+    },
+    "quick_zip_batch": {
+      "title": "ضغط وفك ضغط ZIP دفعي",
+      "description": "ضغط كل مجلد فرعي في ملف .zip مستقل أو فك ضغط عدة ملفات .zip في مجلدات مسماة."
+    },
+    "disk_space_analyzer": {
+      "title": "محلل مساحة القرص",
+      "description": "فحص سريع للقراءة فقط يعرض أكبر المجلدات والملفات في شجرة تفاعلية قابلة للتصفح."
+    },
+    "file_encrypt_decrypt": {
+      "title": "تشفير وفك تشفير الملفات (AES-256)",
+      "description": "تشفير موثق بكلمة مرور (AES-256-GCM) يحفظ ملف .enc دون تعديل الملف الأصلي."
+    },
+    "checksum_verifier": {
+      "title": "مدقق بصمة الملفات (SHA-256 / MD5)",
+      "description": "حساب بصمات SHA-256 وSHA-512 وMD5 لأي ملف والتحقق من سلامته مقابل بصمة متوقعة."
+    },
+    "qr_generator": {
+      "title": "مولّد رموز QR",
+      "description": "إنشاء رموز QR بصيغة PNG للروابط والنصوص وشبكات Wi-Fi وبطاقات الاتصال مع معاينة فورية."
+    },
+    "arabic_text_fixer": {
+      "title": "مُصلح النصوص العربية",
+      "description": "إصلاح الترميز المعطوب وتطبيع أشكال Unicode NFKC ومعالجة النص العربي المعكوس المنسوخ من PDF."
+    },
+    "exam_worksheet_generator": {
+      "title": "مولّد الاختبارات وأوراق العمل",
+      "description": "استيراد بنك أسئلة (CSV/JSON/Markdown) وتصدير نماذج مبعثرة (أ/ب/ج) مع مفاتيح الإجابة إلى Word أو PDF."
+    },
+    "screen_region_ocr": {
+      "title": "استخراج النص من الشاشة (OCR)",
+      "description": "التقاط لقطة للشاشة وتحديد أي نص عربي أو إنجليزي واستخراجه ونسخه مباشرة للحافظة."
+    }
+  },
+  "fields": {
+    "action": "الإجراء",
+    "algorithm": "خوارزمية التجزئة",
+    "back_color": "لون الخلفية",
+    "back_path": "صورة الوجه الخلفي (اختياري)",
+    "background_color": "لون الخلفية",
+    "background_mode": "نمط الخلفية الناتجة",
+    "bank_path": "ملف بنك الأسئلة (.csv أو .json أو .md)",
+    "bg_color": "لون الخلفية الصلب",
+    "box_size": "حجم البكسل (4-24)",
+    "box_width_percent": "عرض مربع النص (%)",
+    "cell_size": "حجم المربع (بكسل)",
+    "color": "لون النص",
+    "compare_mode": "وضع المقارنة",
+    "confirm_password": "تأكيد كلمة المرور (اختياري)",
+    "content": "الرابط أو النص",
+    "convert_grayscale": "تحويل إلى تدرج رمادي (توفير الحبر الملون)",
+    "copies": "عدد النسخ في ورقة A4",
+    "crop_anchor": "محاذاة القص",
+    "custom_height_mm": "الارتفاع المخصص (مم)",
+    "custom_target_mb": "الحجم المستهدف المخصص (ميجابايت)",
+    "custom_width_mm": "العرض المخصص (مم)",
+    "delete_pages": "صفحات للحذف (اختياري)",
+    "dpi": "الدقة (DPI)",
+    "draw_cut_guides": "رسم خطوط إرشادية خفيفة للقص",
+    "duration_seconds": "مدة القص بالثواني (اختياري)",
+    "effect": "تأثير الطمس",
+    "end_page": "صفحة النهاية",
+    "end_time": "نهاية القص (HH:MM:SS أو ثوانٍ، اختياري)",
+    "engine": "محرك التحويل",
+    "error_correction": "مستوى تصحيح الأخطاء",
+    "exam_title": "عنوان الاختبار / ورقة العمل (اختياري)",
+    "expected_hash": "البصمة المتوقعة للمقارنة (اختياري)",
+    "export_format": "صيغة التصدير",
+    "extension_filter": "تصفية الامتدادات (اختياري)",
+    "extra_patterns": "أنماط ملفات مؤقتة إضافية (اختياري)",
+    "extract_mode": "المحتوى المطلوب استخراجه",
+    "file_path": "الملف المستهدف",
+    "fill_color": "لون الرمز الأمامي",
+    "find_text": "النص المراد البحث عنه / Regex",
+    "fit_mode": "وضع ملاءمة الصورة",
+    "fix_encoding": "إصلاح الترميز المعطوب تلقائياً (ftfy)",
+    "fix_mode": "وضع الإصلاح",
+    "flatten_after_fill": "تسطيح حقول النموذج بعد التعبئة",
+    "folder_path": "المجلد المستهدف",
+    "font_size": "حجم الخط (نقطة)",
+    "format_template": "صيغة الترقيم",
+    "front_path": "صورة الوجه الأمامي",
+    "gif_fps": "معدل إطارات GIF (إطار/ثانية)",
+    "gif_width": "عرض GIF (بكسل)",
+    "image_format": "صيغة الصور",
+    "image_path": "الصورة المصدر",
+    "image_quality": "جودة JPEG (25-95)",
+    "include_junk_files": "تضمين الملفات المؤقتة وغير المرغوبة",
+    "include_speaker_notes": "نسخ نص الصفحة إلى ملاحظات المقدم",
+    "input_file": "أو اختيار ملف نصي مصدر (اختياري)",
+    "input_path": "الملف المصدر",
+    "input_text": "الصق النص العربي المعطوب (أو اختر ملفاً أدناه)",
+    "inputs": "الملفات أو المجلدات المدخلة",
+    "insert_at_position": "الإدراج قبل الصفحة رقم (1 = البداية)",
+    "insert_page_range": "الصفحات المأخوذة من الملف الثاني",
+    "insert_pdf_path": "ملف PDF ثانٍ للإدراج (اختياري)",
+    "language": "اللغة المنطوقة",
+    "languages": "لغة / لغات التعرف الضوئي (OCR)",
+    "layout": "التخطيط",
+    "log_metadata_summary": "تسجيل ملخص البيانات الوصفية المحذوفة",
+    "margin_bottom_mm": "قص الهامش السفلي (مم)",
+    "margin_left_mm": "قص الهامش الأيسر (مم)",
+    "margin_pt": "الهامش (نقطة)",
+    "margin_right_mm": "قص الهامش الأيمن (مم)",
+    "margin_top_mm": "قص الهامش العلوي (مم)",
+    "max_depth": "عمق الشجرة التفاعلية (1-6)",
+    "max_height": "أقصى ارتفاع بالبكسل (اختياري)",
+    "max_width": "أقصى عرض بالبكسل (اختياري)",
+    "media_path": "ملف الصوت أو الفيديو",
+    "merge_inputs": "مقاطع الفيديو للدمج (بالترتيب)",
+    "min_size_kb": "الحد الأدنى لحجم الملف (كيلوبايت)",
+    "mode": "وضع التشغيل",
+    "model_size": "حجم نموذج Whisper",
+    "mp3_bitrate": "معدل بت صوت MP3",
+    "natural_sort_folders": "الترتيب الطبيعي لمحتويات المجلدات",
+    "normalize_nfkc": "تطبيع أشكال العرض Unicode NFKC",
+    "normalize_paper": "توحيد مقاس الصفحات",
+    "num_variants": "عدد النماذج المبعثرة (أ، ب، ج...)",
+    "opacity": "الشفافية (0.05 - 1.0)",
+    "output_dir": "مجلد الإخراج (اختياري)",
+    "output_format": "صيغة الإخراج",
+    "output_path": "مسار ملف الإخراج (اختياري)",
+    "owner_password": "كلمة مرور المالك (اختياري)",
+    "pad_digits": "عدد خانات الأصفار البادئة",
+    "page_number": "رقم الصفحة المستهدفة",
+    "page_order": "ترتيب الصفحات (اختياري)",
+    "page_range": "نطاق الصفحات (اختياري)",
+    "page_size": "مقاس الصفحة",
+    "pages_per_chunk": "عدد الصفحات لكل ملف",
+    "password": "كلمة المرور",
+    "pdf_a": "ملف PDF الأصلي (النسخة أ)",
+    "pdf_b": "ملف PDF المعدل (النسخة ب)",
+    "pdf_path": "ملف PDF المصدر",
+    "position": "الموضع",
+    "prefix": "إضافة بادئة",
+    "prepend_date": "إضافة تاريخ التعديل بالبداية (YYYY-MM-DD_)",
+    "preset": "المقاس القياسي للصورة",
+    "qr_type": "نوع رمز QR",
+    "quality": "جودة الضغط",
+    "random_seed": "بذرة العشوائية (لإعادة توليد نفس النماذج)",
+    "raster_dpi": "دقة التحويل لصور عند القفل (DPI)",
+    "recursive": "تضمين المجلدات الفرعية",
+    "redact_terms": "كلمات أو عبارات للطمس التلقائي (اختياري)",
+    "replace_text": "استبدال بـ",
+    "rotate_all": "تدوير سريع لجميع الصفحات",
+    "rotation": "زاوية التدوير (بالدرجات)",
+    "sequential_numbering": "إلحاق ترقيم تسلسلي",
+    "sheet_mode": "تخطيط مصنف Excel",
+    "sheet_name": "اسم ورقة Excel (اختياري)",
+    "sheet_size": "مقاس الورقة",
+    "shuffle_choices": "بعثرة خيارات الاختيار من متعدد أيضاً",
+    "sig_width_percent": "عرض التوقيع (%)",
+    "sig_x_percent": "الموضع الأفقي للتوقيع (%)",
+    "sig_y_percent": "الموضع العمودي للتوقيع (%)",
+    "signature_page": "رقم صفحة التوقيع",
+    "signature_path": "صورة التوقيع الشفاف PNG (اختياري)",
+    "size_preset_mb": "الحجم المستهدف",
+    "skip_first_page": "تخطي صفحة الغلاف (الصفحة 1)",
+    "spacing": "المسافة / الإطار (بكسل)",
+    "split_mode": "وضع التقسيم",
+    "start_number": "رقم البداية",
+    "start_page": "صفحة البداية",
+    "start_seconds": "بداية القص بالثواني (اختياري)",
+    "start_time": "بداية القص (HH:MM:SS أو ثوانٍ)",
+    "strength": "شدة التأثير (4-60)",
+    "suffix": "إضافة لاحقة (قبل الامتداد)",
+    "target_dpi": "دقة الصور المستهدفة (DPI)",
+    "target_format": "الصيغة المستهدفة",
+    "target_kb": "أقصى حجم مستهدف بالكيلوبايت (اختياري)",
+    "target_size": "مقاس الصفحة المستهدف",
+    "text": "محتوى النص",
+    "top_files_count": "عدد أكبر الملفات المعروضة",
+    "use_regex": "استخدام التعبيرات النمطية (Regex)",
+    "vcard_email": "البريد الإلكتروني",
+    "vcard_name": "الاسم الكامل",
+    "vcard_org": "المؤسسة / الشركة",
+    "vcard_phone": "رقم الهاتف",
+    "vcard_url": "الموقع الإلكتروني (اختياري)",
+    "video_path": "ملف الفيديو المصدر",
+    "watermark_text": "نص العلامة المائية / الختم",
+    "wifi_encryption": "نوع التشفير",
+    "wifi_hidden": "شبكة مخفية",
+    "wifi_password": "كلمة مرور Wi-Fi",
+    "wifi_ssid": "اسم الشبكة (SSID)",
+    "x_percent": "الموضع الأفقي (%)",
+    "y_percent": "الموضع العمودي (%)"
+  },
+  "toolFields": {
+    "file_encrypt_decrypt.action": "العملية",
+    "file_encrypt_decrypt.password": "عبارة المرور السرية",
+    "checksum_verifier.file_path": "الملف المطلوب فحص بصمته",
+    "downloads_auto_sorter.folder_path": "المجلد المطلوب فرزه تلقائياً",
+    "duplicate_file_finder.folder_path": "المجلد المطلوب فحصه",
+    "empty_junk_cleaner.folder_path": "المجلد المطلوب تنظيفه",
+    "disk_space_analyzer.folder_path": "المجلد أو القرص المطلوب تحليله",
+    "id_passport_photo.image_path": "الصورة الشخصية",
+    "image_blur_pixelate.image_path": "الصورة أو لقطة الشاشة",
+    "screen_region_ocr.image_path": "أو اختر صورة لقطة شاشة موجودة (اختياري)",
+    "tabular_converter.input_path": "ملف البيانات المصدر",
+    "markdown_to_pdf.input_path": "ملف Markdown أو النص المصدر",
+    "merge_pdfs.inputs": "ملفات PDF أو المجلدات",
+    "images_to_pdf.inputs": "الصور أو المجلدات",
+    "image_format_swapper.inputs": "الصور أو المجلد",
+    "image_resizer_compressor.inputs": "الصور أو المجلد",
+    "exif_stripper.inputs": "الصور أو المجلد",
+    "image_collage.inputs": "الصور (من 2 إلى 9 صور)",
+    "quick_zip_batch.inputs": "المجلدات أو ملفات .zip",
+    "office_to_pdf.inputs": "ملفات أوفيس / RTF أو المجلد",
+    "background_remover.inputs": "الصورة (أو الصور) أو المجلد",
+    "image_collage.layout": "تخطيط الشبكة",
+    "pdf_nup_booklet.layout": "تخطيط الطباعة",
+    "pdf_compressor.mode": "وضع الضغط",
+    "video_toolkit.mode": "عملية الفيديو",
+    "pdf_ocr.pdf_path": "ملف PDF الممسوح ضوئياً",
+    "pdf_reorder_insert.pdf_path": "ملف PDF الأساسي",
+    "pdf_to_word.output_path": "مسار ملف Word الناتج (اختياري)",
+    "pdf_to_excel.output_path": "مسار ملف Excel الناتج (اختياري)",
+    "pdf_to_pptx.output_path": "مسار ملف PowerPoint الناتج (اختياري)",
+    "merge_pdfs.output_path": "مسار ملف PDF الناتج (اختياري)",
+    "pdf_page_extractor.output_path": "مسار ملف PDF الناتج (اختياري)",
+    "images_to_pdf.output_path": "مسار ملف PDF الناتج (اختياري)",
+    "pdf_ocr.output_path": "مسار ملف PDF القابل للبحث (اختياري)",
+    "pdf_redact.output_path": "مسار ملف PDF المنقّح (اختياري)",
+    "pdf_metadata_cleaner.output_path": "مسار ملف PDF النظيف (اختياري)",
+    "pdf_grayscale_print.output_path": "مسار ملف PDF الجاهز للطباعة (اختياري)",
+    "image_collage.output_path": "مسار صورة التجميع الناتجة (اختياري)",
+    "qr_generator.output_path": "مسار حفظ صورة PNG (اختياري)",
+    "id_passport_photo.output_path": "مسار ورقة الطباعة الناتجة (اختياري)",
+    "image_blur_pixelate.output_path": "مسار الصورة الناتجة (اختياري)",
+    "video_toolkit.output_path": "مسار الفيديو الناتج (اختياري)",
+    "arabic_text_fixer.output_path": "مسار حفظ النص المُصلح (اختياري)",
+    "pdf_compare.output_dir": "مجلد حفظ فروق المقارنة (اختياري)"
+  }
+}

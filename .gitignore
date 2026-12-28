@@ -1,0 +1,35 @@
+# Frontend / Node
+node_modules/
+dist/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Python Backend
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+
+# Models, Weights & Environment Secrets
+*.onnx
+*.bin
+*.pt
+.env
+.env.*
+
+# Logs & Temporary Files
+*.log
+*.tmp
+
+# OS Junk
+Thumbs.db
+Desktop.ini
+.DS_Store
