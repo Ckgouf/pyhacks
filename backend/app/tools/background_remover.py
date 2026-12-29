@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-import onnxruntime as ort
 from PIL import Image, ImageColor
 
 from ..core.plugins import get_u2net_model_path, resolve_plugin_status
@@ -20,7 +19,7 @@ from ._common import (
 )
 
 
-def _run_u2net_mask(session: ort.InferenceSession, img: Image.Image) -> Image.Image:
+def _run_u2net_mask(session: Any, img: Image.Image) -> Image.Image:
     """Run U2-Net ONNX saliency segmentation and return L-mode alpha matte matching original size."""
     orig_size = img.size
     rgb = img.convert("RGB").resize((320, 320), Image.Resampling.LANCZOS)
@@ -110,6 +109,8 @@ def run_background_remover(params: dict[str, Any], ctx: JobContext) -> ToolResul
     out_dir.mkdir(parents=True, exist_ok=True)
     ctx.log(f"Loading u2net ONNX model from {model_path.name} (CPU inference)...")
     ctx.progress(8, 100, "Loading u2net ONNX runtime...", percent=8.0)
+
+    import onnxruntime as ort
 
     session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
     total = len(files)

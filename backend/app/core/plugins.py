@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import importlib
+import importlib.util
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from dataclasses import dataclass
@@ -57,6 +60,89 @@ def get_managed_models_dir() -> Path:
         base = (Path(appdata) / "PyHacks" / "models") if appdata else (Path.home() / ".pyhacks" / "models")
     base.mkdir(parents=True, exist_ok=True)
     return base
+
+
+def get_managed_packages_dir(plugin_id: str | None = None, create: bool = False) -> Path:
+    """Return %APPDATA%/PyHacks/packages (or plugin subfolder) for on-demand Python AI runtimes."""
+    override = os.environ.get("PYHACKS_PACKAGES_DIR")
+    if override:
+        base = Path(override)
+    else:
+        appdata = os.environ.get("APPDATA")
+        base = (Path(appdata) / "PyHacks" / "packages") if appdata else (Path.home() / ".pyhacks" / "packages")
+    target = (base / plugin_id) if plugin_id else base
+    if create:
+        target.mkdir(parents=True, exist_ok=True)
+    return target
+
+
+def register_managed_packages_on_sys_path() -> None:
+    """Ensure any installed on-demand Python runtime directories are importable."""
+    root = get_managed_packages_dir(create=False)
+    if root.is_dir():
+        for child in sorted(root.iterdir()):
+            if child.is_dir():
+                p = str(child)
+                if p not in sys.path:
+                    sys.path.insert(0, p)
+
+
+def _has_python_module(module_name: str) -> bool:
+    register_managed_packages_on_sys_path()
+    return importlib.util.find_spec(module_name) is not None
+
+
+def _ensure_python_package(
+    plugin_id: str,
+    module_name: str,
+    pip_spec: str,
+    ctx: JobContext,
+    pct_start: float = 5.0,
+    pct_end: float = 40.0,
+) -> Path | None:
+    if _has_python_module(module_name):
+        return None
+
+    pkg_dir = get_managed_packages_dir(plugin_id, create=True)
+    ctx.log(f"Installing on-demand Python runtime '{pip_spec}' into {pkg_dir} ...")
+    ctx.progress(int(pct_start), 100, f"Installing {pip_spec} runtime...", percent=pct_start)
+
+    creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    env = os.environ.copy()
+    env["PYTHONNOUSERSITE"] = "1"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "--no-compile",
+            "--no-user",
+            "--target",
+            str(pkg_dir),
+            pip_spec,
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        creationflags=creation_flags,
+    )
+    if proc.returncode != 0:
+        err_tail = (proc.stderr or proc.stdout or "").strip()[-400:]
+        raise RuntimeError(f"Failed to install Python runtime '{pip_spec}': {err_tail}")
+
+    if str(pkg_dir) not in sys.path:
+        sys.path.insert(0, str(pkg_dir))
+    importlib.invalidate_caches()
+    if not _has_python_module(module_name):
+        raise RuntimeError(f"Installed '{pip_spec}' but '{module_name}' could not be imported.")
+
+    ctx.log(f"Runtime '{pip_spec}' ready.", level="success")
+    ctx.progress(int(pct_end), 100, f"{pip_spec} runtime installed.", percent=pct_end)
+    return pkg_dir
+
+
+register_managed_packages_on_sys_path()
 
 
 def _dir_size_bytes(path: Path) -> int:
@@ -261,11 +347,14 @@ def list_installed_whisper_sizes() -> list[str]:
 def resolve_plugin_status(plugin_id: str) -> PluginStatus:
     defn = PLUGIN_DEFS[plugin_id]
 
-    # Model-category plugins live under %APPDATA%/PyHacks/models
+    # Model-category plugins live under %APPDATA%/PyHacks/models (+ optional on-demand packages)
     if plugin_id == "rembg_u2net":
         model_file = get_u2net_model_path()
-        installed = model_file.is_file() and model_file.stat().st_size > 1_000_000
-        disk_bytes = model_file.stat().st_size if model_file.is_file() else 0
+        pkg_dir = get_managed_packages_dir("rembg_u2net", create=False)
+        model_ok = model_file.is_file() and model_file.stat().st_size > 1_000_000
+        runtime_ok = _has_python_module("onnxruntime")
+        installed = model_ok and runtime_ok
+        disk_bytes = (model_file.stat().st_size if model_file.is_file() else 0) + _dir_size_bytes(pkg_dir)
         return PluginStatus(
             id=defn.id,
             name=defn.name,
@@ -278,10 +367,10 @@ def resolve_plugin_status(plugin_id: str) -> PluginStatus:
             disk_usage_bytes=disk_bytes,
             approx_size_mb=defn.approx_size_mb,
             can_auto_install=True,
-            can_uninstall=model_file.is_file(),
+            can_uninstall=model_file.is_file() or pkg_dir.exists(),
             used_by=list(defn.used_by),
             notes=(
-                "ONNX model cached in PyHacks models directory."
+                "ONNX model & runtime cached in PyHacks AppData directory."
                 if installed
                 else f"Not installed (~{defn.approx_size_mb} MB on-demand download)."
             ),
@@ -290,9 +379,10 @@ def resolve_plugin_status(plugin_id: str) -> PluginStatus:
 
     if plugin_id == "whisper_models":
         wdir = get_whisper_models_dir()
+        pkg_dir = get_managed_packages_dir("whisper_models", create=False)
         sizes = list_installed_whisper_sizes()
-        disk_bytes = _dir_size_bytes(wdir)
-        installed = len(sizes) > 0
+        disk_bytes = _dir_size_bytes(wdir) + _dir_size_bytes(pkg_dir)
+        installed = len(sizes) > 0 and _has_python_module("faster_whisper")
         return PluginStatus(
             id=defn.id,
             name=defn.name,
@@ -310,7 +400,7 @@ def resolve_plugin_status(plugin_id: str) -> PluginStatus:
             notes=(
                 f"Installed Whisper models: {', '.join(sizes)}."
                 if installed
-                else "Not installed (default 'small' model ~465 MB downloads on demand)."
+                else "Not installed (default 'small' model ~465 MB + runtime downloads on demand)."
             ),
             category="model",
         )
@@ -621,11 +711,13 @@ def _install_libreoffice(ctx: JobContext) -> ToolResult:
 
 
 def _install_rembg_u2net(ctx: JobContext) -> ToolResult:
+    _ensure_python_package("rembg_u2net", "onnxruntime", "onnxruntime>=1.20.0", ctx, 4.0, 32.0)
+
     dest = get_u2net_model_path()
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = dest.with_suffix(".onnx.tmp")
     try:
-        _stream_download(REMBG_U2NET_URL, tmp_path, ctx, "u2net ONNX (~176 MB)", 5.0, 95.0)
+        _stream_download(REMBG_U2NET_URL, tmp_path, ctx, "u2net ONNX (~176 MB)", 35.0, 95.0)
         os.replace(tmp_path, dest)
     except Exception:
         tmp_path.unlink(missing_ok=True)
@@ -636,6 +728,7 @@ def _install_rembg_u2net(ctx: JobContext) -> ToolResult:
 
 
 def _install_whisper_model(ctx: JobContext, model_size: str = "small") -> ToolResult:
+    _ensure_python_package("whisper_models", "faster_whisper", "faster-whisper>=1.1.0", ctx, 4.0, 35.0)
     from faster_whisper.utils import download_model
 
     allowed = {"tiny", "base", "small", "medium", "large-v3-turbo"}
@@ -644,7 +737,7 @@ def _install_whisper_model(ctx: JobContext, model_size: str = "small") -> ToolRe
     target_dir.mkdir(parents=True, exist_ok=True)
 
     ctx.log(f"Downloading faster-whisper '{size}' CTranslate2 model into {target_dir} ...")
-    ctx.progress(12, 100, f"Downloading Whisper '{size}' weights (HuggingFace)...", percent=12.0)
+    ctx.progress(38, 100, f"Downloading Whisper '{size}' weights (HuggingFace)...", percent=38.0)
     downloaded_path = download_model(size, output_dir=str(target_dir))
     ctx.progress(95, 100, f"Whisper '{size}' ready.", percent=95.0)
 
@@ -674,12 +767,18 @@ def uninstall_plugin(plugin_id: str) -> PluginStatus:
     if plugin_id == "rembg_u2net":
         model_file = get_u2net_model_path()
         model_file.unlink(missing_ok=True)
+        pkg_dir = get_managed_packages_dir("rembg_u2net", create=False)
+        if pkg_dir.exists():
+            shutil.rmtree(pkg_dir, ignore_errors=True)
         return resolve_plugin_status(plugin_id)
 
     if plugin_id == "whisper_models":
         wdir = get_whisper_models_dir()
         if wdir.exists():
             shutil.rmtree(wdir)
+        pkg_dir = get_managed_packages_dir("whisper_models", create=False)
+        if pkg_dir.exists():
+            shutil.rmtree(pkg_dir, ignore_errors=True)
         return resolve_plugin_status(plugin_id)
 
     managed_root = get_managed_bin_dir() / plugin_id

@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import csv
+import json
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
+from openpyxl import Workbook, load_workbook
 
 from ..jobs import JobContext
 from ..models import PreviewResult, SelectOption, ToolInputField, ToolResult
@@ -11,7 +14,7 @@ from ..registry import ToolSpec, registry
 from ._common import atomic_write_file, clean_path
 
 
-TABULAR_EXTS = {".csv", ".xlsx", ".xls", ".json"}
+TABULAR_EXTS = {".csv", ".xlsx", ".json"}
 
 
 def _resolve_output(src: Path, target_format: str, raw_output: object) -> Path:
@@ -23,23 +26,129 @@ def _resolve_output(src: Path, target_format: str, raw_output: object) -> Path:
     return src.with_name(f"{src.stem}_converted{ext}")
 
 
-def _read_dataframe(src: Path, sheet_name: str | None = None) -> pd.DataFrame:
+def _json_safe(val: Any) -> Any:
+    if isinstance(val, (datetime, date)):
+        return val.isoformat()
+    return val
+
+
+def _cell_safe(val: Any) -> Any:
+    if val is None or isinstance(val, (str, int, float, bool, datetime, date)):
+        return val
+    return json.dumps(val, ensure_ascii=False)
+
+
+def _read_table(src: Path, sheet_name: str | None = None) -> tuple[list[str], list[list[Any]]]:
     ext = src.suffix.lower()
+
     if ext == ".csv":
+        text: str | None = None
         for enc in ("utf-8-sig", "utf-8", "cp1256", "latin-1"):
             try:
-                return pd.read_csv(src, encoding=enc)
+                text = src.read_text(encoding=enc)
+                break
             except UnicodeDecodeError:
                 continue
-        return pd.read_csv(src)
-    if ext in (".xlsx", ".xls"):
-        sheet: str | int = sheet_name.strip() if sheet_name and sheet_name.strip() else 0
-        return pd.read_excel(src, sheet_name=sheet, engine="openpyxl" if ext == ".xlsx" else None)
-    if ext == ".json":
+        if text is None:
+            text = src.read_text(encoding="utf-8", errors="replace")
+
+        lines = text.splitlines()
+        if not lines:
+            return [], []
+        reader = csv.reader(lines)
+        all_rows = list(reader)
+        if not all_rows:
+            return [], []
+        headers = [str(h) for h in all_rows[0]]
+        data_rows: list[list[Any]] = []
+        for row in all_rows[1:]:
+            if len(row) < len(headers):
+                row = row + [""] * (len(headers) - len(row))
+            elif len(row) > len(headers):
+                headers.extend(f"column_{i + 1}" for i in range(len(headers), len(row)))
+            data_rows.append(row)
+        return headers, data_rows
+
+    if ext == ".xlsx":
+        wb = load_workbook(str(src), read_only=True, data_only=True)
         try:
-            return pd.read_json(src, encoding="utf-8")
-        except ValueError:
-            return pd.read_json(src, encoding="utf-8", lines=True)
+            if sheet_name and sheet_name.strip():
+                if sheet_name.strip() not in wb.sheetnames:
+                    raise ValueError(
+                        f"Sheet '{sheet_name.strip()}' not found. Available: {', '.join(wb.sheetnames)}"
+                    )
+                ws = wb[sheet_name.strip()]
+            else:
+                ws = wb.active
+            raw_rows = [list(r) for r in ws.iter_rows(values_only=True)]
+        finally:
+            wb.close()
+
+        # Trim trailing completely-empty rows
+        while raw_rows and all(v is None or v == "" for v in raw_rows[-1]):
+            raw_rows.pop()
+        if not raw_rows:
+            return [], []
+
+        headers = [
+            str(h) if h is not None and str(h).strip() else f"column_{i + 1}"
+            for i, h in enumerate(raw_rows[0])
+        ]
+        data_rows = []
+        for r in raw_rows[1:]:
+            padded = list(r[: len(headers)])
+            if len(padded) < len(headers):
+                padded.extend([None] * (len(headers) - len(padded)))
+            data_rows.append(padded)
+        return headers, data_rows
+
+    if ext == ".json":
+        raw_text = src.read_text(encoding="utf-8-sig").strip()
+        if not raw_text:
+            return [], []
+        try:
+            parsed = json.loads(raw_text)
+        except json.JSONDecodeError:
+            parsed = [json.loads(line) for line in raw_text.splitlines() if line.strip()]
+
+        if isinstance(parsed, dict):
+            # Support columnar dict {col: [vals]} or single record {k: v}
+            if parsed and all(isinstance(v, list) for v in parsed.values()):
+                headers = [str(k) for k in parsed.keys()]
+                max_len = max((len(v) for v in parsed.values()), default=0)
+                data_rows = [
+                    [parsed[h][i] if i < len(parsed[h]) else None for h in headers]
+                    for i in range(max_len)
+                ]
+                return headers, data_rows
+            records = [parsed]
+        elif isinstance(parsed, list):
+            records = parsed
+        else:
+            raise ValueError("JSON must be a list of objects, NDJSON lines, or a JSON object.")
+
+        if not records:
+            return [], []
+        if isinstance(records[0], dict):
+            headers: list[str] = []
+            seen: set[str] = set()
+            for rec in records:
+                if isinstance(rec, dict):
+                    for k in rec.keys():
+                        ks = str(k)
+                        if ks not in seen:
+                            seen.add(ks)
+                            headers.append(ks)
+            data_rows = [
+                [rec.get(h) if isinstance(rec, dict) else None for h in headers]
+                for rec in records
+            ]
+            return headers, data_rows
+        if isinstance(records[0], list):
+            headers = [str(h) for h in records[0]]
+            return headers, [list(r) for r in records[1:]]
+        return ["value"], [[v] for v in records]
+
     raise ValueError(f"Unsupported tabular format: {ext}")
 
 
@@ -97,25 +206,40 @@ def run_tabular_converter(params: dict[str, Any], ctx: JobContext) -> ToolResult
 
     ctx.log(f"Reading {src.name} ...")
     ctx.progress(15, 100, f"Loading {src.name}...", percent=15.0)
-    df = _read_dataframe(src, sheet_name=sheet_name)
+    headers, data_rows = _read_table(src, sheet_name=sheet_name)
 
-    rows, cols = df.shape
+    rows, cols = len(data_rows), len(headers)
     ctx.log(f"Loaded table: {rows:,} rows x {cols} columns")
     ctx.progress(55, 100, f"Writing {target_format.upper()} output...", percent=55.0)
 
     def _write(tmp: Path) -> None:
         if target_format == "csv":
             # Enforce utf-8-sig BOM so Arabic & international Unicode opens cleanly in Excel
-            df.to_csv(tmp, index=False, encoding="utf-8-sig")
+            with tmp.open("w", encoding="utf-8-sig", newline="") as f:
+                writer = csv.writer(f)
+                if headers:
+                    writer.writerow(headers)
+                for row in data_rows:
+                    writer.writerow(["" if v is None else _json_safe(v) for v in row])
         elif target_format == "xlsx":
-            df.to_excel(
-                tmp,
-                index=False,
-                sheet_name=(sheet_name or "Sheet1")[:31],
-                engine="openpyxl",
-            )
+            wb = Workbook()
+            ws = wb.active
+            ws.title = (sheet_name or "Sheet1")[:31]
+            if headers:
+                ws.append(headers)
+            for row in data_rows:
+                ws.append([_cell_safe(v) for v in row])
+            wb.save(str(tmp))
+            wb.close()
         elif target_format == "json":
-            df.to_json(tmp, orient="records", force_ascii=False, indent=2)
+            records = [
+                {headers[i]: _json_safe(row[i] if i < len(row) else None) for i in range(len(headers))}
+                for row in data_rows
+            ]
+            tmp.write_text(
+                json.dumps(records, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
         else:
             raise ValueError(f"Unsupported target format: {target_format}")
 
@@ -147,7 +271,7 @@ registry.register(
                 label="Source Data File",
                 type="file",
                 required=True,
-                accept=["csv", "xlsx", "xls", "json"],
+                accept=["csv", "xlsx", "json"],
             ),
             ToolInputField(
                 name="target_format",
